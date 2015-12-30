@@ -3,7 +3,7 @@ platforms. Compilation for x86 and x86\_64 can be done directly on
 a particular machine. ARM binaries can be compiled using a cross-compiler or 
 directly in the target or in a virtualized environment (e.g. QEMU).
 
-## Direct compilation on x86, x86\_64 or ARM
+### Direct compilation on x86, x86\_64 or ARM
 
 - Download and install Rust build environment (in case you do not already 
   have one) from https://www.rust-lang.org/install.html. 
@@ -19,7 +19,7 @@ cargo build --release --features "discovery"
 - You will find the binary in the `target/release/` subdir.
 - Run the application without any arguments to see its usage.
 
-## Cross-compilation
+### Cross-compilation
 
 First of all, you will need gcc cross-compiler. In case of ARM, you can 
 download it from https://github.com/raspberrypi/tools. You will also have to 
