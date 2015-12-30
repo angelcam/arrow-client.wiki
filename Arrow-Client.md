@@ -1,5 +1,3 @@
-# Arrow Client
-
 Arrow Client is an application used to simplify the process of connecting IP cameras to the Angelcam cloud services. The Arrow Client is meant to be shipped together with IP camera firmwares or as a standalone application for various devices such as Raspberry Pi. It can connect to RTSP services passed as command line arguments and optionally, it can be also compiled with a network scanning feature. This feature allows the client to scan all its network interfaces and find local RTSP services automatically. All such RTSP services can be registered within Angelcam cloud services under your Angelcam account without the need of a public IP address and setting up your firewall.
 
 ## Features
