@@ -122,7 +122,7 @@ The table ends with a record with service ID `0x00` and service type `0x00` (the
     | reserved   | session_id | err        |
     +------------+------------+------------+
 
-- `session_id` - session ID
+- `session_id` - unsigned integer, session ID
 - `err` - error code (see below)
 
 ##### STATUS message structure
@@ -147,12 +147,12 @@ The table ends with a record with service ID `0x00` and service type `0x00` (the
 
 ##### ACK/HUP error codes
 
-| Code   | Description                  |
-|--------|------------------------------|
-| `0x00` | OK                           |
-| `0x01` | unsupported protocol version |
-| `0x02` | access denied                |
-| `0xff` | internal server error        |
+| Code         | Description                  |
+|--------------|------------------------------|
+| `0x00000000` | OK                           |
+| `0x00000001` | unsupported protocol version |
+| `0x00000002` | access denied                |
+| `0xffffffff` | internal server error        |
 
 ### Protocol states
 
