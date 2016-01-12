@@ -1,5 +1,26 @@
 This document describes Arrow communication protocol used between Angelcam Arrow Services and Arrow Client. It is a binary protocol with minimal overhead designed to encapsulate multiple connections to different services within a target network. The protocol allows to **easily connect different kinds of local services into the Angelcam cloud** without the need of public IP address and setting up port forwarding on the edge of the target network. Despite providing access to user's local services, the protocol is secure. **It does not open the whole target network**, only those services passed explicitly by the client. The whole communication between the Arrow Client and Arrow Services is **secured using TLS v1.2**.
 
+### Contents
+
+ - [Roles](#roles)
+   - [Arrow Service](#arrow-service)
+   - [Arrow Client](#arrow-client)
+ - [Communication channel](#communication-channel)
+ - [Messages](#messages)
+   - [Arrow Control Protocol](#arrow-control-protocol)
+     - [REGISTER message structure](#register-message-structure)
+     - [Service table structure](#service-table-structure)
+     - [Service types](#service-types)
+     - [HUP message structure](#hup-message-structure)
+     - [STATUS message structure](#status-message-structure)
+     - [Status flags](#status-flags)
+     - [ACK/HUP error codes](#ackhup-error-codes)
+ - [Protocol states](#protocol-states)
+ - [Procedures](#procedures)
+   - [Pairing procedure](#pairing-procedure)
+   - [Standard handshake procedure](#standard-handshake-procedure)
+ - [Revisions](#revisions)
+
 ### Roles
 
 There are two roles recognized by this protocol:
