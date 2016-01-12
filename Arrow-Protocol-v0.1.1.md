@@ -110,7 +110,7 @@ The table ends with a record with service ID `0x00` and service type `0x00` (the
 | Arrow Control Protocol | `0x0000` | Arrow Control Protocol pseudo service |
 | RTSP                   | `0x0001` | RTSP service |
 | Locked RTSP            | `0x0002` | locked RTSP service with unknown path and credentials (usually discovered using network scanner) |
-| reserved               | `0x0003` |  |
+| Unknown RTSP           | `0x0003` | RTSP service with unknown path (usually discovered using network scanner) |
 | reserved               | `0x0004` |  |
 | reserved               | `0x0005` |  |
 | reserved               | `0xffff` |  |
@@ -184,3 +184,10 @@ This procedure is used in case of a registration request received from an alread
 
 1. An Arrow Client attempts to connect to a well-known Arrow Service sending its UUID, passphrase and MAC address.
 2. The service verifies the passphrase and sends an ACK message.
+
+### Revisions
+
+| Revision | Description      |
+|----------|------------------|
+| `v0.1.0` | initial revision |
+| `v0.1.1` | added the *Unknown RTSP* service type |
