@@ -2,7 +2,7 @@ So you want to start with integration of Arrow Client into your device or you ju
 
 ### Compilation
 
-In order to make it simple, we will go only through direct compilation here. If you need to set up a cross-compiler, take a look at this [page](https://github.com/angelcam/arrow-client/wiki/Compilation). Now, let's get started! Arrow Client should be able to run in any Linux environment. Currently, it is tested only on Linux x86, x86\_64 and ARM architectures. It is written mostly in Rust and there is also a small part written in C. So first of all, you will need a copy of Rust compiler and gcc. Installation is pretty simple, you can get your copy of Rust compiler here:
+In order to make it simple, we will go only through direct compilation here. If you need to set up a cross-compiler, take a look at this [page](https://github.com/angelcam/arrow-client/wiki/Compilation). Now, let's get started! Arrow Client should be able to run in any Linux environment. Currently, it is tested on Linux x86, x86\_64 and ARM architectures. It is written mostly in Rust and there is also a small part written in C. So first of all, you will need a copy of Rust compiler and gcc. Installation is pretty simple, you can get your copy of Rust compiler here:
 
 https://www.rust-lang.org/downloads.html
 
