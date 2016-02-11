@@ -98,7 +98,7 @@ For more options, start the application without any arguments.
 
 Assuming you have your client running and it knows about at least one IP camera with an RTSP server and an H.264 stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
 
-When you are ready, go to the [this](https://www.angelcam.com/arrow) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
+When you are ready, go to [this](https://www.angelcam.com/arrow) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
 
 ___
 ![Entering MAC address](https://raw.githubusercontent.com/wiki/angelcam/arrow-client/arrow-pairing-mac.png)
