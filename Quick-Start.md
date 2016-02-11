@@ -18,7 +18,7 @@ Fedora users will need to use this command:
 sudo dnf install gcc
 ```
 
-Assuming you have gcc and the Rust compiler installed, you will also need to install some dependencies. Arrow Client has several dependencies but don't worry, you will have to install only one. The others are downloaded automatically. Depending on you distribution, you will have to install OpenSSL development files. In case of Ubuntu, Debian, Raspbian and possibly other Debian-based distributions, you will need a package called `libssl-dev`:
+Assuming you have gcc and the Rust compiler installed, you will also need to install some dependencies. Arrow Client has several dependencies but don't worry, you will have to install only one. The others are downloaded automatically. Depending on your distribution, you will have to install OpenSSL development files. In case of Ubuntu, Debian, Raspbian and possibly other Debian-based distributions, you will need a package called `libssl-dev`:
 
 ```bash
 sudo apt-get install libssl-dev
