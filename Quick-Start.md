@@ -1,6 +1,6 @@
 So you want to start with integration of Arrow Client into your device or you just want to play with it? Good! This is the document you should read. In this little how to, we go briefly through compilation, setting up your environment, application usage and the *pairing procedure*. In the end, you will know what Arrow Client really is and how it works.
 
-### Compilation
+## Compilation
 
 In order to make it simple, we will go only through direct compilation here. If you need to set up a cross-compiler, take a look at this [page](https://github.com/angelcam/arrow-client/wiki/Compilation). Now, let's get started! Arrow Client should be able to run in any Linux environment. Currently, it is tested on Linux x86, x86\_64 and ARM architectures. It is written mostly in Rust and there is also a small part written in C. So first of all, you will need a copy of Rust compiler and gcc. Installation is pretty simple, you can get your copy of Rust compiler here:
 
@@ -40,7 +40,7 @@ cargo build
 
 The resulting binary is called `arrow-client` and you will find it in the `target/debug/` sub-directory.
 
-#### Network scanning
+### Network scanning
 
 If you want to use also the network scanning feature, you will have to install one more dependency and compile the client with this feature enabled. Users of Debian-based distributions can use this command:
 
@@ -60,7 +60,7 @@ The compilation command changes to:
 cargo build --features "discovery"
 ```
 
-### Environment
+## Environment
 
 Arrow Client requires access to `/etc/arrow` directory to store its configuration and it also needs a file containing RTSP paths in case the network scanning is enabled. The file must be in `/etc/arrow/rtsp-paths`. You can use the `rtsp-paths` file from this repository.
 
@@ -69,7 +69,7 @@ sudo mkdir /etc/arrow
 sudo cp rtsp-paths /etc/arrow/rtsp-paths
 ```
 
-### Application usage
+## Application usage
 
 First of all, you will need an RTSP server with H.264 video stream and RTP over TCP support. Let us suppose the stream is accessible at:
 
@@ -94,9 +94,9 @@ arrow-client arr-rs.angelcam.com:8900 \
 
 For more options, start the application without any arguments.
 
-### Pairing procedure
+## Pairing procedure
 
-Assuming you have your client running and it knows about at least one IP camera with RTSP and H.264 support, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
+Assuming you have your client running and it knows about at least one IP camera with an RTSP server and an H.264 stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
 
 When you are ready, go to the [this](https://www.angelcam.com/arrow) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
 
