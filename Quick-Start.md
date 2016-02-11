@@ -98,8 +98,28 @@ For more options, start the application without any arguments.
 
 Assuming you have your client running and it knows about at least one IP camera with RTSP and H.264 support, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
 
-When you are ready, go to the following web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
+When you are ready, go to the [this](https://www.angelcam.com/arrow) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
 
-https://www.angelcam.com/arrow
+___
+![Entering MAC address](https://raw.githubusercontent.com/wiki/angelcam/arrow-client/arrow-pairing-mac.png)
+___
 
-In case the IP camera is password protected, you will see a form allowing you to enter the credentials. After entering them, you should be able to see the stream from the camera. Proceed by clicking on the checkbox under the stream. A pop-up window with QR code and the video stream on its right will appear. Point the camera to the QR code and wait until it shows "success" (note: the video might be delayed a bit). If everything goes right, you will be able to add the camera under your Angelcam account.
+In case the IP camera is password protected, you will see a form allowing you to enter the credentials.
+
+___
+![Entering credentials](https://raw.githubusercontent.com/wiki/angelcam/arrow-client/arrow-pairing-credentials.png)
+___
+
+After entering them, you should be able to see the stream from the camera. Proceed by clicking on the checkbox under the stream.
+
+___
+![Preview stream](https://raw.githubusercontent.com/wiki/angelcam/arrow-client/arrow-pairing-checkbox.png)
+___
+
+A pop-up window with QR code and the video stream on its right will appear.
+
+___
+![QR code pop-up](https://raw.githubusercontent.com/wiki/angelcam/arrow-client/arrow-pairing-qr-code.png)
+___
+
+Point the camera to the QR code and wait until it shows "success". The video might be delayed a little bit. If everything goes right, you will be able to add the camera under your Angelcam account.
