@@ -42,7 +42,7 @@ The resulting binary is called `arrow-client` and you will find it in the `targe
 
 ### Network scanning
 
-If you want to use also the network scanning feature, you will have to install one more dependency and compile the client with this feature enabled. Users of Debian-based distributions can use this command:
+The network scanning feature is disabled by default. Enabling it makes the device a gateway for other IP cameras in the same local network. The device will be able to scan the local network for any RTSP services and it will allow you to add the services/cameras under your Angelcam account. If you want to use the feature, you will have to install one more dependency and re-compile the client. Users of Debian-based distributions can use this command:
 
 ```bash
 sudo apt-get install libpcap-dev
@@ -96,7 +96,7 @@ For more options, start the application without any arguments.
 
 ## Pairing procedure
 
-Assuming you have your client running and it knows about at least one IP camera with an RTSP server and an H.264 stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
+Assuming you have your client running and it knows about at least one IP camera with an RTSP server and an H.264 stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add the IP camera under your Angelcam account. In case the network scanning is enabled, you can add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
 
 When you are ready, go to [this](https://www.angelcam.com/arrow) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
 
