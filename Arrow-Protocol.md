@@ -133,8 +133,8 @@ The table ends with a record with service ID `0x00` and service type `0x00` (the
 | Locked RTSP            | `0x0002` | locked RTSP service with unknown path and credentials (usually discovered using network scanner) |
 | Unknown RTSP           | `0x0003` | RTSP service with unknown path (usually discovered using network scanner) |
 | Unsupported RTSP       | `0x0004` | RTSP service with known path but unsupported streams (i.e. a service without any H.264 or generic MPEG4 video streams) |
-| reserved               | `0x0005` |  |
-| reserved               | `0xffff` |  |
+| HTTP                   | `0x0005` | HTTP service |
+| TCP                    | `0xffff` | TCP service (used for manual forwarding) |
 
 ##### HUP message structure
 
@@ -213,3 +213,4 @@ This procedure is used in case of a registration request received from an alread
 | `v0.1.0` | initial revision |
 | `v0.1.1` | added the *Unknown RTSP* service type |
 | `v0.1.2` | added the *Unsupported RTSP* service type |
+| `v0.1.3` | added the *HTTP* and *TCP* service types |
