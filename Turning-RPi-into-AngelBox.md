@@ -1,4 +1,8 @@
-Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2 or you can use our APT repository to install Arrow Client into an existing system.
+Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2 or you can also use our APT repository to install Arrow Client into an existing system.
+
+- [Cloning SD card image](#cloning-sd-card-image)
+- [Installation from our APT repository](#installation-from-our-apt-repository)
+- [Connecting to Angelcam](#connecting-to-angelcam)
 
 ### Cloning SD card image
 
@@ -102,5 +106,31 @@ Before continuing, you will need at least 2 GB micro SD card and our AngelBox im
    2. Confirm.
    3. Finish.
    4. Confirm device reboot.
-   
-Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect with Angelcam is an IP camera with support of H.264 and RTSP. Connect the camera to the same local network as your RPi, go to [angelcam.com/arrow](https://www.angelcam.com/arrow) and **enter the MAC address of your RPi**.
+
+### Installation from our APT repository
+
+For using the deb packages from our repository, you will need a running Debian Jessie based distribution on an ARM device, e.g. Raspbian Jessie on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
+
+```bash
+sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-keys 3CB6723D
+su -c 'echo "deb http://apt.angelcam.com/ stable main" > /etc/apt/sources.list.d/arrow.list'
+sudo apt-get update
+sudo apt-get install arrow-box
+```
+
+Optionally you can also install the `arrow-box-utils` package. The package contains a cron job that will keep your client up to date and there is also a service that can use one of the RPi LEDs as an Arrow Client connection status indicator. To install the additional package, enter the following command:
+
+```bash
+sudo apt-get install arrow-box-utils
+```
+
+To enable the connection status indicator:
+
+```bash
+sudo systemctl enable arrow-box-led.service
+sudo systemctl start arrow-box-led.service
+```
+
+### Connecting to Angelcam
+
+Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 and RTSP. Connect the camera to the same local network as your RPi, go to [angelcam.com/arrow](https://www.angelcam.com/arrow) and **enter the MAC address of your RPi**.
