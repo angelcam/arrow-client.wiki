@@ -8,11 +8,20 @@ This document describes Arrow communication protocol used between Angelcam Arrow
  - [Communication channel](#communication-channel)
  - [Messages](#messages)
    - [Arrow Control Protocol](#arrow-control-protocol)
-     - [REGISTER message structure](#register-message-structure)
+     - [ACK message](#ack-message)
+     - [PING message](#ping-message)
+     - [REGISTER message](#register-message)
+     - [REDIRECT message](#redirect-message)
+     - [UPDATE message](#update-message)
+     - [HUP message](#hup-message)
+     - [RESET_SVC_TABLE message](#reset_svc_table-message)
+     - [SCAN_NETWORK message](#scan_network-message)
+     - [GET_STATUS message](#get_status-message)
+     - [STATUS message](#status-message)
+     - [GET_SCAN_REPORT message](#get_scan_report-message)
+     - [SCAN_REPORT message](#scan_report-message)
      - [Service table structure](#service-table-structure)
      - [Service types](#service-types)
-     - [HUP message structure](#hup-message-structure)
-     - [STATUS message structure](#status-message-structure)
      - [Status flags](#status-flags)
      - [ACK/HUP error codes](#ackhup-error-codes)
  - [Protocol states](#protocol-states)
@@ -72,20 +81,34 @@ Arrow Control Protocol is a sub-protocol of the Arrow Protocol. It is used mainl
 
 Length of the `data` part can be determined from the corresponding Arrow Message `body_size`. The following table lists all Control Protocol message types:
 
-| name            | type     | description                   |
-|-----------------|----------|-------------------------------|
-| ACK             | `0x0000` | response to a Control Protocol message; might be sent by both - client and server; the message consists of 32-bit unsigned integer used as an error code |
-| PING            | `0x0001` | ping request used for connection health checks; it is periodically sent by both - server and client, the message contains no data; ACK is expected |
-| REGISTER        | `0x0002` | registration request sent by client when a new connection is established; the message contains client credentials and service table (see below for the message structure); ACK is expected |
-| REDIRECT        | `0x0003` | sent by server to redirect a client to another server; no ACK is expected, the server closes connection immediately after sending the redirect command, message data consist of a "host:port" NULL terminated string (its length can be determined from `body_size`) |
-| UPDATE          | `0x0004` | update command sent by client every time the content of its service table gets changed; the message consists only from the service table (see below); no ACK is expected |
-| HUP             | `0x0005` | hangup notification; might be sent by both - client and server to notify the other end that a session with a given ID has been terminated (see below for the message structure); no ACK is expected |
-| RESET_SVC_TABLE | `0x0006` | request for service table reset (i.e. the client should discard all services found using network scanner); it is sent by server and the message contains no data; no ACK is expected |
-| SCAN_NETWORK    | `0x0007` | request for scanning client's local network (clients which do not support this feature should ignore this message); it is sent by server and the message contains no data; no ACK is expected |
-| GET_STATUS      | `0x0008` | request for sending a client status message; it is sent by server and the message contains no data; STATUS message is expected (see below for the message structure) |
-| STATUS          | `0x0009` | response for the GET_STATUS request; it is sent by client (see below for the message structure); no ACK is expected |
+| name            | type     | optional | S -> C | C -> S | expected response |
+|-----------------|----------|:--------:|:------:|:------:|-------------------|
+| ACK             | `0x0000` |          | &bull; | &bull; | none              |
+| PING            | `0x0001` |          | &bull; | &bull; | ACK               |
+| REGISTER        | `0x0002` |          |        | &bull; | ACK               |
+| REDIRECT        | `0x0003` |          | &bull; |        | none              |
+| UPDATE          | `0x0004` |          |        | &bull; | none              |
+| HUP             | `0x0005` |          | &bull; | &bull; | none              |
+| RESET_SVC_TABLE | `0x0006` |          | &bull; |        | none              |
+| SCAN_NETWORK    | `0x0007` |          | &bull; |        | none              |
+| GET_STATUS      | `0x0008` |          | &bull; |        | STATUS            |
+| STATUS          | `0x0009` |          |        | &bull; | none              |
+| GET_SCAN_REPORT | `0x000a` | &bull;   | &bull; |        | SCAN_REPORT       |
+| SCAN_REPORT     | `0x000b` |          |        | &bull; | none              |
 
-##### REGISTER message structure
+Note that some message types are optional. Client implementations does not have to handle such messages. However, clients MUST respond to all unknown messages by sending an ACK message with the UNSUPPORTED_METHOD error code.
+
+##### ACK message
+
+The message is a response to another Control Protocol message. It might be sent by both - client and server. The message consists of 32-bit unsigned integer used as an error code.
+
+##### PING message
+
+Ping request used for connection health checks. It is periodically sent by both - server and client. The message contains no data. ACK is expected.
+
+##### REGISTER message
+
+Registration request sent by client when a new connection is established. The message contains client credentials and service table. ACK is expected. The message has the following structure:
 
     0           128          176          304 
     +------------+------------+------------+------------+
@@ -96,6 +119,97 @@ Length of the `data` part can be determined from the corresponding Arrow Message
 - `mac_addr` - 6 octets; MAC address of a client's network interface
 - `passphrase` - 16 octets; key for identity verification
 - `svc_table` - client's service table (see below for its structure)
+
+##### REDIRECT message
+
+The message can be sent by server to redirect a client to another server. No ACK is expected, the server closes connection immediately after sending the redirect command. Message data consist of a "host:port" NULL terminated string (its length can be determined from `body_size`).
+
+##### UPDATE message
+
+The command is sent by client every time the content of its service table gets changed. The message consists only from the service table (see below). No ACK is expected.
+
+##### HUP message
+
+Hangup notification. It might be sent by both - client and server to notify the other side of the communication that a session with a given ID has been terminated. No ACK is expected. The message has the following structure:
+
+    0            8            32           64
+    +------------+------------+------------+
+    | reserved   | session_id | err        |
+    +------------+------------+------------+
+
+- `session_id` - unsigned integer, session ID
+- `err` - error code (see below)
+
+##### RESET_SVC_TABLE message
+
+Request for the service table reset (i.e. the client should discard all services found using the network scanner). It is sent by server and the message contains no data. No ACK is expected.
+
+##### SCAN_NETWORK message
+
+Request for scanning the client's local network. Clients which do not support this feature should ignore this message without sending any ACK. It is sent by server and the message contains no data. No ACK is expected.
+
+##### GET_STATUS message
+
+Request for sending a client status message. It is sent by server and the message contains no data. STATUS message is expected (see below for its structure).
+
+##### STATUS message
+
+Response for the GET_STATUS request. It is sent by client. No ACK is expected. The message has the following structure:
+
+    0              16             48                   80
+    +--------------+--------------+--------------------+
+    | request_id   | status_flags | active_sessions    |
+    +--------------+--------------+--------------------+
+
+- `request_id` - unsigned integer; `msg_id` of a corresponding GET_STATUS request
+- `status_flags` - client status flags (see below)
+- `active_sessions` - unsigned integer; number of active sessions
+
+##### GET_SCAN_REPORT message
+
+Request for sending a scan report message. It is sent by server and the message contains no data. SCAN_REPORT message is expected (see below for its structure). Note that this message is optional.
+
+##### SCAN_REPORT message
+
+Response for the GET_SCAN_REPORT request. It is sent by client. No ACK is expected. The message has the following structure:
+
+    0                 16                48
+    +-----------------+-----------------+
+    | request_id      | host_count      |
+    +-----------------+-----------------+
+    48
+    +--------+--------+--------+--------+
+    | host_1 | host_2 | ...    | host_n |
+    +--------+--------+--------+--------+
+
+    +-----------------------------------+
+    | service_table                     |
+    +-----------------------------------+
+
+- `request_id` - unsigned integer; `msg_id` of a corresponding GET_SCAN_REPORT request
+- `host_count` - unsigned integer; number of host records
+- `host_i` - host record; scan report related to a particular host (see below for the record structure)
+- `service_table` - service table; services discovered on this scan event (see below for the service table structure)
+
+And every host record have the following structure:
+
+    0            8            56           64          192          208
+    +------------+------------+------------+------------+------------+
+    | flags      | mac_addr   | ip_version | ip_addr    | port_count |
+    +------------+------------+------------+------------+------------+
+    208         224          240
+    +------------+------------+-------------------------+------------+
+    | port_1     | port_2     | ...                     | port_n     |
+    +------------+------------+-------------------------+------------+
+
+- `flags` - unsigned integer; host info flags:
+  - `0x01`: discovered using ARP scan
+  - `0x02`: discovered using ICMP echo scan
+- `mac_addr` - 6 octets; MAC address of the host
+- `ip_version` - unsigned integer; IP protocol version (the only two valid options are 4 and 6)
+- `ip_addr` - 16 octets; left-aligned IP address of the host
+- `port_count` - unsigned integer; number of open ports
+- `port_i` - unsigned integer; open port
 
 ##### Service table structure
 
@@ -136,27 +250,6 @@ The table ends with a record with service ID `0x00` and service type `0x00` (the
 | HTTP                   | `0x0005` | HTTP service |
 | TCP                    | `0xffff` | TCP service (used for manual forwarding) |
 
-##### HUP message structure
-
-    0            8            32           64
-    +------------+------------+------------+
-    | reserved   | session_id | err        |
-    +------------+------------+------------+
-
-- `session_id` - unsigned integer, session ID
-- `err` - error code (see below)
-
-##### STATUS message structure
-
-    0              16             48                   80
-    +--------------+--------------+--------------------+
-    | request_id   | status_flags | active_sessions    |
-    +--------------+--------------+--------------------+
-
-- `request_id` - unsigned integer; `msg_id` of a corresponding GET_STATUS request
-- `status_flags` - client status flags (see below)
-- `active_sessions` - unsigned integer; number of active sessions
-
 ##### Status flags
 
     0              32
@@ -168,12 +261,14 @@ The table ends with a record with service ID `0x00` and service type `0x00` (the
 
 ##### ACK/HUP error codes
 
-| Code         | Description                  |
-|--------------|------------------------------|
-| `0x00000000` | OK                           |
-| `0x00000001` | unsupported protocol version |
-| `0x00000002` | access denied                |
-| `0xffffffff` | internal server error        |
+| Code         | Name                         | Description                  |
+|--------------|------------------------------|------------------------------|
+| `0x00000000` | NO_ERROR                     | OK |
+| `0x00000001` | UNSUPPORTED_PROTOCOL_VERSION | unsupported version of the Arrow protocol |
+| `0x00000002` | UNAUTHORIZED                 | access denied (client is not registered) |
+| `0x00000003` | CONNECTION_ERROR             | cannot connect to a given service |
+| `0x00000004` | UNSUPPORTED_METHOD           | unsupported method |
+| `0xffffffff` | INTERNAL_SERVER_ERROR        | internal server error |
 
 ### Protocol states
 
@@ -193,7 +288,7 @@ The *pairing procedure* is used to verify identity of a customer on his attempt 
 2. The service rejects the connection as it does not know the device. Any other registration attempts received from the device will be rejected until there is a corresponding pairing request for the device MAC address.
 3. A customer willing to add his Arrow Client under his Angelcam account generates a unique QR code using Angelcam website. MAC address of the device is requested in order to identify the device.
 4. The Arrow Service accepts the client for a limited period of time on its next connection attempt.
-5. The Angelcam web interface displays a list of video streams provided by the device. The list consists only from device MAC addresses (in order to avoid any information disclosure in case of a bogus pairing attempt).
+5. The Angelcam web interface displays a list of video streams provided by the device.
 6. The customer selects a single MAC address from the list.
 7. Angelcam QR code reader connects to the corresponding video stream for a limited period of time and waits for the QR code.
 8. The client points his QR code to the IP camera he selected.
@@ -214,3 +309,4 @@ This procedure is used in case of a registration request received from an alread
 | `v0.1.1` | added the *Unknown RTSP* service type |
 | `v0.1.2` | added the *Unsupported RTSP* service type |
 | `v0.1.3` | added the *HTTP* and *TCP* service types |
+| `v1.0.0` | added scan report messages and support for optional message types in the Control Protocol |
