@@ -2,8 +2,9 @@ Arrow Client is an application used to simplify the process of connecting IP cam
 
 ### Features
 
-- Automatic RTSP service discovery
+- Automatic RTSP and MJPEG service discovery
 - Zero-conf IP camera connection
+- Remote access to HTTP-based IP camera admin interfaces
 - Connection to Angelcam cloud services secured using TLS v1.2
 - Secure pairing with your Angelcam account
 
