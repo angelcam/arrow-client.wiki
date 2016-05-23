@@ -42,7 +42,7 @@ The resulting binary is called `arrow-client` and you will find it in the `targe
 
 ### Network scanning
 
-The network scanning feature is disabled by default. Enabling it makes the device a gateway for other IP cameras in the same local network. The device will be able to scan the local network for any RTSP services and it will allow you to add the services/cameras under your Angelcam account. If you want to use the feature, you will have to install one more dependency and re-compile the client. Users of Debian-based distributions can use this command:
+The network scanning feature is disabled by default. Enabling it makes the device a gateway for other IP cameras in the same local network. The device will be able to scan the local network for any RTSP services, MJPEG services and HTTP services of the corresponding devices. You will be allowed to add the services/cameras under your Angelcam account. If you want to use the feature, you will have to install one more dependency and re-compile the client. Users of Debian-based distributions can use this command:
 
 ```bash
 sudo apt-get install libpcap-dev
@@ -62,11 +62,12 @@ cargo build --features "discovery"
 
 ## Environment
 
-Arrow Client requires access to `/etc/arrow` directory to store its configuration and it also needs a file containing RTSP paths in case the network scanning is enabled. The file must be in `/etc/arrow/rtsp-paths`. You can use the `rtsp-paths` file from this repository.
+Arrow Client requires access to `/etc/arrow` directory to store its configuration and it also needs files containing RTSP and MJPEG paths in case the network scanning is enabled. The paths must be in `/etc/arrow/rtsp-paths` and `/etc/arrow/mjpeg-paths`. You can use the files from this repository.
 
 ```bash
 sudo mkdir /etc/arrow
 sudo cp rtsp-paths /etc/arrow/rtsp-paths
+sudo cp mjpeg-paths /etc/arrow/mjpeg-paths
 ```
 
 ## Application usage
