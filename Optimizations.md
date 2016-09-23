@@ -40,3 +40,7 @@ upx -9 arrow-client
 ```
 
 This command will create a self-contained compressed executable. **The size of the executable will be ~440 kB.** The application will need to allocate an extra block of memory where the inner executable will be decompressed. The amount of required extra memory will be around 1 MB.
+
+### Disabling jemalloc
+
+You can save even more by disabling *jemalloc* in Rust. Jemalloc is a memory allocator used by Rust applications as a replacement for the standard memory allocator in your C library. Disabling jemalloc can reduce the size of your binary by another ~30 %. However, you will have to build your own version of Rust. See the Compilation page for more details.
