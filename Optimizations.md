@@ -43,4 +43,4 @@ This command will create a self-contained compressed executable. **The size of t
 
 ### Disabling jemalloc
 
-You can save even more by disabling *jemalloc* in Rust. Jemalloc is a memory allocator used by Rust applications as a replacement for the standard memory allocator in your C library. Disabling jemalloc can reduce the size of your binary by another ~30 %. However, you will have to build your own version of Rust. See the Compilation page for more details.
+You can save even more by disabling *jemalloc* in Rust. Jemalloc is a memory allocator used by Rust applications as a replacement for the standard memory allocator in your C library. Disabling jemalloc can reduce the size of your binary by another ~30 %. However, you will have to build your own version of Rust. See the [Compilation](https://github.com/angelcam/arrow-client/wiki/Compilation) page for more details.
