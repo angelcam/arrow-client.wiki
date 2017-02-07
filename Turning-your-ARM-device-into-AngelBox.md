@@ -1,4 +1,4 @@
-Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2 or you can also use our APT repository to install Arrow Client into an existing system.
+Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2/3 or you can also use our APT repository to install Arrow Client into an existing system.
 
 - [Cloning SD card image](#cloning-sd-card-image)
 - [Installation from our APT repository](#installation-from-our-apt-repository)
@@ -82,7 +82,7 @@ Before continuing, you will need at least 2 GB micro SD card and our AngelBox im
 
 #### Post installation setup
 
-1. Plug the SD card into your Raspberry Pi 2.
+1. Plug the SD card into your Raspberry Pi.
 2. Connect the RPi to your local network using an ethernet cable.
 3. Power on the RPi.
 4. Connect your workstation to the same local network.
@@ -116,6 +116,19 @@ sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-keys 3CB6723D
 su -c 'echo "deb http://apt.angelcam.com/ stable main" > /etc/apt/sources.list.d/arrow.list'
 sudo apt-get update
 sudo apt-get install arrow-box
+```
+
+The arrow-box service gets started automatically after installation of the package. If you need to start/stop it manually, you can use standard systemd commands:
+
+```
+sudo systemctl start arrow-box.service
+sudo systemctl stop arrow-box.service
+```
+
+All logs go into syslog. If you need to modify the arrow-client startup parameters, you can modify them directly in the `/usr/bin/arrow-box` start script. To list all available parameters, run the following command:
+
+```
+/usr/local/arrow-box/arrow-client
 ```
 
 Optionally you can also install the `arrow-box-utils` package. The package contains a cron job that will keep your client up to date and there is also a service that can use one of the RPi LEDs as an Arrow Client connection status indicator. To install the additional package, enter the following command:
