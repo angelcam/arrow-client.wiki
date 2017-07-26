@@ -68,7 +68,19 @@ arrow-client arr-rs.angelcam.com:8900 \
     ...
 ```
 
-## 6. Include all common CA certificates in your firmware
+## 6. Make the web interface of your device available to users
+
+The Angelcam web can work as a proxy for web interface of your device. This way, you will let your users access the web interface without even knowing IP address of their camera. Moreover, they will be able to access the web interface remotely over the Internet. The only thing you have to do is to start the Arrow Client with one more parameter. You need to tell the Arrow Client the port and the IP address of the corresponding HTTP server. The IP address must be the same one as you use in the stream URL. For example:
+
+```
+arrow-client arr-rs.angelcam.com:8900 \
+    ... \
+    -r rtsp://127.0.0.1/live/sdp \
+    -h 127.0.0.1:80 \
+    ...
+```
+
+## 7. Include all common CA certificates in your firmware
 
 **We strongly encourage you to include all common CA certificates in your firmware** and pass them to the Arrow Client on its start. You can get the certificates from [here](https://packages.debian.org/search?keywords=ca-certificates). If you use only the certificate from this repository, your devices will stop working with Angelcam if we change the certificate used by our servers.
 
@@ -82,14 +94,14 @@ arrow-client arr-rs.angelcam.com:8900 \
     ...
 ```
 
-## 7. Make sure that the system time is set correctly in your device
+## 8. Make sure that the system time is set correctly in your device
 
 Make sure that the system time in your device is set correctly before starting the Arrow Client. (You can use some of the free NTP services for example.) If you start the Arrow Client with invalid system time, the certificate validation will fail and the client will not be able to connect to Angelcam.
 
-## 8. Make sure that DHCP client is enabled by default
+## 9. Make sure that DHCP client is enabled by default
 
 To make your device really plug and play, you should make sure that the DHCP client is enabled by default in your device.
 
-## 9. Help your users to diagnose their problems
+## 10. Help your users to diagnose their problems
 
 It is highly recommended to give your customers access to the logs produced by the Arrow Client (e.g. in a web interface of your device). It will help you, your customers and our support team to diagnose potential connection problems. By default, the Arrow Client sends all its log messages into syslog. You can switch it to the standard error output using the `--log-stderr` or `--log-stderr-pretty` parameters.
