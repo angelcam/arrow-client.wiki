@@ -113,7 +113,7 @@ For using the deb packages from our repository, you will need a running Debian J
 
 ```bash
 sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-keys 3CB6723D
-sudo sh -c 'echo "deb http://apt.angelcam.com/ stable main" > /etc/apt/sources.list.d/arrow.list
+sudo sh -c 'echo "deb http://apt.angelcam.com/ stable main" > /etc/apt/sources.list.d/arrow.list'
 sudo apt-get update
 sudo apt-get install arrow-box
 ```
