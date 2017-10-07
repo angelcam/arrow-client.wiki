@@ -1,5 +1,3 @@
-# Compilation for OpenWrt/LEDE
-
 The Arrow Client can be quite easily compiled for huge variety of devices running OpenWrt or LEDE OS. This guide will help you with setting up your build environment for building Arrow Client for your device.
 
 ## Setting up Rust
