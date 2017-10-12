@@ -105,3 +105,9 @@ To make your device really plug and play, you should make sure that the DHCP cli
 ## 10. Help your users to diagnose their problems
 
 It is highly recommended to give your customers access to the logs produced by the Arrow Client (e.g. in a web interface of your device). It will help you, your customers and our support team to diagnose potential connection problems. By default, the Arrow Client sends all its log messages into syslog. You can switch it to the standard error output using the `--log-stderr` or `--log-stderr-pretty` parameters.
+
+## 11. Make sure that all your devices have unique MAC addresses
+
+Even though all MAC addresses should be unique by definition, we have already seen a few cases where devices shared their MAC addresses. MAC addresses are used as identifiers for pairing Arrow devices, so **it is really important for your devices to use MAC addresses assigned from your own private range and, most importantly, none of your devices may share a single MAC address**.
+
+Despite the fact that the process of pairing Arrow devices has been designed specifically to prevent attackers from hijacking cameras by guessing their MAC addresses, having more not-yet-paired devices sharing a single MAC address could cause some serious issues to the pairing process. As a security measure, **Angelcam servers will temporarily reject all connections from a specific MAC address when multiple devices with the same MAC address are detected**.
