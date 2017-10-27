@@ -1,4 +1,4 @@
-Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2/3 or you can also use our APT repository to install Arrow Client into an existing system.
+Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2/3 and Orange Pi Zero or you can also use our APT repository to install Arrow Client into an existing system.
 
 - [Cloning SD card image](#cloning-sd-card-image)
 - [Installation from our APT repository](#installation-from-our-apt-repository)
@@ -6,7 +6,7 @@ Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can
 
 ### Cloning SD card image
 
-Before continuing, you will need at least 2 GB micro SD card and our AngelBox image. The image can be downloaded from [here](https://github.com/angelcam/arrow-client/releases/latest).
+Before continuing, you will need at least 2 GB micro SD card and our AngelBox image. The image can be downloaded from [here](https://github.com/angelcam/arrow-client/releases/latest). All Raspberry Pi images are named `angel-box-rpi-*.img.zip` and all Orange Pi Zero images are named `angel-box-opi-*.img.zip`.
 
 #### Windows
 
@@ -96,7 +96,7 @@ Before continuing, you will need at least 2 GB micro SD card and our AngelBox im
    cat /sys/class/net/eth0/address
    ```
    
-8. Expand the root filesystem to the whole SD card:
+8. **Raspberry Pi only:** Expand the root filesystem to the whole SD card:
    
    ```bash
    sudo raspi-config
@@ -146,4 +146,4 @@ sudo systemctl start arrow-box-led.service
 
 ### Connecting to Angelcam
 
-Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 and RTSP. Connect the camera to the same local network as your RPi, go to [angelcam.com/arrow](https://www.angelcam.com/arrow) and **enter the MAC address of your RPi**.
+Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 and RTSP. Connect the camera to the same local network as your AngelBox, go to [angelcam.com/arrow](https://www.angelcam.com/arrow) and **enter the MAC address of your AngelBox**.
