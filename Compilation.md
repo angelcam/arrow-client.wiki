@@ -76,30 +76,35 @@ dynamically-linked one.
 We recommend building dynamically linked binaries unless your build target is 
 not supported by Rust. Follow [this link](https://forge.rust-lang.org/platform-support.html) 
 to see the list of all targets supported by Rust. If your target is not supported 
-but your CPU is, you can link the Arrow Client statically with MUSL. For example, 
-let's say we need to build the Arrow Client for the `arm-unknown-linux-uclibc` 
-target. The target is quite common for small devices with older systems but it is 
-not supported by Rust. Fortunately, there is a similar build target - 
-`arm-unknown-linux-musleabi` which is supported. We can use this fact and link 
-our binary statically with MUSL. This way, we can build the Arrow Client for the 
-`arm-unknown-linux-musleabi` Rust target using our old uClibc based toolchain. 
-The resulting binary will have its own C library included and there will be no 
-dynamic dependencies. The same technique can be used for all `arm-unknown-linux-*` 
-and `mips(el)-unknown-linux-*` build targets. See the "building a 
-statically-linked binary" section below for more info.
+but your CPU is, you can link the Arrow Client statically with MUSL.
+
+For example, let's say we need to build the Arrow Client for the 
+`arm-unknown-linux-uclibc` target. The target is quite common for small devices 
+with older systems but it is not supported by Rust. Fortunately, there is a 
+similar build target - `arm-unknown-linux-musleabi` which is supported. We can use 
+this fact and link our binary statically with MUSL. This way, we can build the 
+Arrow Client for the `arm-unknown-linux-musleabi` Rust target using our old uClibc 
+based toolchain. The resulting binary will have its own C library included and 
+there will be no dynamic dependencies.
+
+The same technique can be used for all `arm-unknown-linux-*` and 
+`mips(el)-unknown-linux-*` build targets. See the "building a statically-linked 
+binary" section below for more info.
 
 ### Building a dynamically-linked binary
 
 Please note that **this is the preferred way**. Do not build statically-linked 
-binaries unless you have a good reason for doing that. In order to build the 
-Arrow Client, you will need a cross-compilation toolchain for your device and 
-OpenSSL and optionally libpcap libraries for the target system (including
-development files). The libpcap library is only needed if you want to build the 
-Arrow Client with the network scanning feature. Unfortunately, getting the 
-toolchain is very device specific and it is beyond the scope of this guide. 
-Similarly, we cannot cover all possible ways of getting OpenSSL and libpcap 
-libraries. You can either use libraries shipped with your target system or 
-compile your own version.
+binaries unless you have a good reason for doing that.
+
+In order to build the Arrow Client, you will need a cross-compilation toolchain 
+for your device and OpenSSL and optionally libpcap libraries for the target 
+system (including development files). The libpcap library is only needed if you 
+want to build the Arrow Client with the network scanning feature.
+
+Unfortunately, getting the toolchain is very device specific and it is beyond the 
+scope of this guide. Similarly, we cannot cover all possible ways of getting 
+OpenSSL and libpcap libraries. You can either use libraries shipped with your 
+target system or compile your own version.
 
 For simplicity, we will focus here on building the Arrow Client for Raspberry 
 Pi. You can modify these steps quite easily for other devices. Please note that 
