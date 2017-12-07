@@ -47,17 +47,18 @@ git clone https://github.com/angelcam/arrow-client.git arrow-client
 cd arrow-client
 ```
 
-To build the Arrow Client **without** the network scanning feature:
+And build the Arrow Client. Use the following command to build the Arrow 
+Client **without** the network scanning feature:
 ```bash
 cargo build --release
 ```
 
-To build the Arrow Client **with** the network scanning feature:
+or this command to build the Arrow Client **with** the network scanning feature:
 ```bash
 cargo build --release --features discovery
 ```
 
-You will find the binary in the `target/release/` subdirectory. Run the 
+You will find the resulting binary in the `target/release/` subdirectory. Run the 
 application without any argument to see its usage.
 
 ## Cross-compilation
