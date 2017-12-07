@@ -44,6 +44,10 @@ sudo dnf install openssl-devel libpcap-devel
 Clone this repository:
 ```bash
 git clone https://github.com/angelcam/arrow-client.git arrow-client
+```
+
+Enter the directory:
+```bash
 cd arrow-client
 ```
 
@@ -150,6 +154,10 @@ _work in progress_
 Clone this repository:
 ```bash
 git clone https://github.com/angelcam/arrow-client.git arrow-client
+```
+
+Enter the directory:
+```bash
 cd arrow-client
 ```
 
