@@ -11,7 +11,7 @@ If you want to generate as small executable as possible, use the following comma
 cargo build --release
 ```
 
-Currently, the size of the resulting binary will be around 3.3 MB for ARM. This may be still huge for many devices. We recommend stripping the binary of all remaining symbols.
+Currently, the size of the resulting binary will be around **3.3 MB** for ARM. This may be still huge for many devices. We recommend stripping the binary of all remaining symbols.
 
 ### Stripping the binary
 
@@ -21,7 +21,7 @@ After compilation, you can do even more to make the binary smaller. You can stri
 strip -s arrow-client
 ```
 
-This step will reduce the size of the binary to ~880 kB (!!!) without any additional costs.
+This step will reduce the size of the binary to **~880 kB** (!!!) without any additional costs.
 
 ### Compressing the binary
 
