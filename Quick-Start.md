@@ -2,67 +2,19 @@ So you want to start with integration of Arrow Client into your device or you ju
 
 ## Compilation
 
-In order to make it simple, we will go only through direct compilation here. If you need to set up a cross-compiler, take a look at this [page](https://github.com/angelcam/arrow-client/wiki/Compilation). Now, let's get started! Arrow Client should be able to run in any Linux environment. Currently, it is tested on Linux x86, x86\_64 and ARM architectures. It is written mostly in Rust and there is also a small part written in C. So first of all, you will need a copy of Rust compiler and gcc. Installation is pretty simple, you can get your copy of Rust compiler here:
+To compile the Arrow Client for your device, follow these guides:
 
-https://www.rust-lang.org/downloads.html
+* [Compilation](https://github.com/angelcam/arrow-client/wiki/Compilation)
+* [Compilation for OpenWrt and LEDE](https://github.com/angelcam/arrow-client/wiki/Compilation-for-OpenWrt-and-LEDE)
+* [Optimizations](https://github.com/angelcam/arrow-client/wiki/Optimizations)
 
-In case of gcc, it is enough to install the package provided with your distribution. For a Debian-based distribution, run:
+Arrow integrators SHOULD also follow this guide:
 
-```bash
-sudo apt-get install gcc
-```
-
-Fedora users will need to use this command:
-
-```bash
-sudo dnf install gcc
-```
-
-Assuming you have gcc and the Rust compiler installed, you will also need to install some dependencies. Arrow Client has several dependencies but don't worry, you will have to install only one. The others are downloaded automatically. Depending on your distribution, you will have to install OpenSSL development files. In case of Ubuntu, Debian, Raspbian and possibly other Debian-based distributions, you will need a package called `libssl-dev`:
-
-```bash
-sudo apt-get install libssl-dev
-```
-
-In case of Fedora, the package name is `openssl-devel`:
-
-```bash
-sudo dnf install openssl-devel
-```
-
-This is it! We have everything we need to compile Arrow Client. We just need to clone this repository and compile the client:
-
-```bash
-git clone https://github.com/angelcam/arrow-client.git arrow-client
-cd arrow-client
-cargo build
-```
-
-The resulting binary is called `arrow-client` and you will find it in the `target/debug/` sub-directory.
-
-### Network scanning
-
-The network scanning feature is disabled by default. Enabling it makes the device a gateway for other IP cameras in the same local network. The device will be able to scan the local network for any RTSP services, MJPEG services and HTTP services of the corresponding devices. You will be allowed to add the services/cameras under your Angelcam account. If you want to use the feature, you will have to install one more dependency and re-compile the client. Users of Debian-based distributions can use this command:
-
-```bash
-sudo apt-get install libpcap-dev
-```
-
-Fedora users will use:
-
-```bash
-sudo dnf install libpcap-devel
-```
-
-The compilation command changes to:
-
-```bash
-cargo build --features "discovery"
-```
+* [Integration best practices](https://github.com/angelcam/arrow-client/wiki/Integration-best-practices)
 
 ## Environment
 
-Arrow Client requires access to `/etc/arrow` directory to store its configuration and it also needs files containing RTSP and MJPEG paths in case the network scanning is enabled. The paths must be in `/etc/arrow/rtsp-paths` and `/etc/arrow/mjpeg-paths`. You can use the files from this repository.
+The application requires `/etc/arrow` directory for storing its configuration file generated on the first start (the path to the configuration file can be changed using a command line argument). The directory must also contain files named `rtsp-paths` and `mjpeg-paths` in case the network scanning feature is enabled. The files should contain RTSP paths and MJPEG paths that will be checked on service discovery. You can use the files from this repository.
 
 ```bash
 sudo mkdir /etc/arrow
@@ -72,7 +24,7 @@ sudo cp mjpeg-paths /etc/arrow/mjpeg-paths
 
 ## Application usage
 
-First of all, you will need an RTSP server with H.264 video stream and RTP over TCP support. Let us suppose the stream is accessible at:
+First of all, you will need an RTSP server with H.264 video stream and RTP over TCP support. Alternatively, you can also use an HTTP server with an MJPEG stream. Let us suppose the stream is accessible at:
 
 ```text
 rtsp://localhost/webcam.264
@@ -97,9 +49,9 @@ For more options, start the application without any arguments.
 
 ## Pairing procedure
 
-Assuming you have your client running and it knows about at least one IP camera with an RTSP server and an H.264 stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add the IP camera under your Angelcam account. In case the network scanning is enabled, you can add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first. **If you want to just try the pairing procedure, make sure you are not logged in, otherwise the pairing procedure is permanent and you will not be able to pair the same device again.**
+Assuming you have your client running and it knows about at least one IP camera with an H.264 over RTSP or an MJPEG stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add the IP camera under your Angelcam account. In case the network scanning is enabled, you can add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
 
-When you are ready, go to [this](https://www.angelcam.com/arrow) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
+When you are ready, go to [this](https://my.angelcam.com/connect/diy-angelbox/) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
 
 ___
 ![Entering MAC address](https://raw.githubusercontent.com/wiki/angelcam/arrow-client/arrow-pairing-mac.png)
@@ -124,3 +76,9 @@ ___
 ___
 
 Point the camera to the QR code and wait until it shows "success". The video might be delayed a little bit. If everything goes right, you will be able to add the camera under your Angelcam account.
+
+If you want to avoid the QR code pairing procedure, you can pair your device directly using its UUID. The UUID can be found in the configuration file. By default, the configuration file is located in `/etc/arrow/config.json`. Put the UUID into the following URL and open it in your web browser:
+
+```
+https://my.angelcam.com/connect/angelcam-ready-direct/{UUID}/
+```
