@@ -250,8 +250,8 @@ beyond the scope of this guide.
 For simplicity, we will focus here on building a statically-linked Arrow Client 
 using a cross-compilation toolchain for Raspberry Pi. You can modify these steps 
 easily for other toolchains. The resulting binary will be usable in pretty much all 
-Linux systems for ARM with hardware-supported floating point. If you need to build
-a soft-float binary, you will need to use a different toolchain.
+Linux systems for ARM CPUs with hardware support for floating point operations. If 
+you need to build a soft-float binary, you will need to use a different toolchain.
 
 In order to build a statically-linked Arrow Client, follow these steps:
 
