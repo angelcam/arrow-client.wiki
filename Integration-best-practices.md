@@ -46,7 +46,7 @@ Although we do not prohibit using other than localhost IP addresses, **we strong
 
 1. If the IP address changes after the Arrow Client gets started, the client will not be able to communicate with given services. It will use the old IP address.
 2. If the IP address changes after the device is paired with an Angelcam account, the corresponding streams will stop working with Angelcam because their identifiers get changed as well.
-3. The Arrow Client remembers all stream URLs passed to it as command line arguments. As a result, you will see multiple cameras on the https://angelcam.com/arrow page, one for every IP address that has been assigned to the network interface.
+3. The Arrow Client remembers all stream URLs passed to it as command line arguments. As a result, you will see multiple cameras on the https://my.angelcam.com/connect page, one for every IP address that has been assigned to the network interface.
 
 For example, let's say you have a device with one network interface and an RTSP server with a single H.264 stream. The network interface have IP address 192.168.1.100, the RTSP server is on port 554 and the stream is available on `/live/sdp`.
 
