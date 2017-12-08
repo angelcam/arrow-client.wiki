@@ -333,5 +333,5 @@ of all symbols to make it smaller. You will find the resulting binary in the
 `target/arm-unknown-linux-musleabihf/release/` subdirectory. Put the binary into your 
 device and run the application with no arguments to see its usage.
 
-Please note that the resulting binary will be much bigger than a dynamically-linked one 
-because it will contain also all the libraries.
+**Please note that the resulting binary will be much bigger than a dynamically-linked one 
+because it will contain also all the libraries.**
