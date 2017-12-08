@@ -158,7 +158,38 @@ export PATH=`pwd`/pi-tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x
 
 #### Getting OpenSSL and libpcap libraries for Raspberry Pi
 
-_work in progress_
+Install `libssl-dev` and `libpcap-dev` packages into your Raspberry Pi:
+
+```bash
+sudo apt update
+sudo apt install libssl-dev libpcap-dev
+```
+
+and copy the following files from your RPi:
+
+```
+/usr/lib/arm-linux-gnueabihf/libssl.*
+/usr/lib/arm-linux-gnueabihf/libcrypto.*
+/usr/lib/arm-linux-gnueabihf/libpcap.*
+```
+
+to the following directory of your cross-compilation toolchain:
+
+```
+pi-tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/arm-linux-gnueabihf/lib/
+```
+
+Similarly, you will need to copy the following directory from your RPi:
+
+```
+/usr/include/openssl
+```
+
+to the following directory of your cross-compilation toolchain:
+
+```
+pi-tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/arm-linux-gnueabihf/include/
+```
 
 #### Building the Arrow Client
 
@@ -199,8 +230,8 @@ cargo build --release --features discovery --target arm-unknown-linux-gnueabihf
 ```
 
 You will find the resulting binary in the `target/arm-unknown-linux-gnueabihf/release/` 
-subdirectory. Put the binary into your device along with `libssl.so*`, `libcrypto.so*` 
-and `libpcap.so*` (optional) and run the application with no arguments to see its usage.
+subdirectory. Put the binary into your device and run the application with no 
+arguments to see its usage.
 
 Optionally, you can strip all the symbols from the binary to make it smaller:
 
@@ -210,4 +241,97 @@ arm-linux-gnueabihf-strip target/arm-unknown-linux-gnueabihf/release/arrow-clien
 
 ### Building a statically-linked binary
 
-_work in progress_
+Static linking of Rust binaries is quite complex topic and explaining the whole 
+process would be pointless here. Luckily, we have automated the whole thing into 
+a few simple steps. You will still need a cross-compilation toolchain for your device 
+but that is pretty much everything you will need. Again, getting the toolchain is 
+beyond the scope of this guide.
+
+For simplicity, we will focus here on building a statically-linked Arrow Client 
+using a cross-compilation toolchain for Raspberry Pi. You can modify these steps 
+easily for other toolchains. The resulting binary will be usable in pretty much all 
+Linux systems for ARM with hardware-supported floating point. If you need to build
+a soft-float binary, you will need to use a different toolchain.
+
+In order to build a statically-linked Arrow Client, follow these steps:
+
+1. Install Rust.
+2. Get a cross-compilation toolchain for Raspberry Pi.
+3. Build the Arrow Client.
+
+#### Installing Rust
+
+Download and install Rust build environment (in case you do not already have 
+one) and make sure it is up to date. Follow the instructions at:
+
+https://www.rust-lang.org/install.html
+
+Once you have Rust installed, add `arm-unknown-linux-musleabihf` Rust target 
+using `rustup`:
+
+```bash
+rustup target add arm-unknown-linux-musleabihf
+```
+
+#### Getting a cross-compilation toolchain for Raspberry Pi
+
+You can download a cross-compilation toolchain for Raspberry Pi from here:
+
+https://github.com/raspberrypi/tools
+
+Simply type:
+
+```bash
+git clone https://github.com/raspberrypi/tools.git pi-tools
+```
+
+and add the toolchain to your `PATH`:
+
+```bash
+export PATH=`pwd`/pi-tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin:$PATH
+```
+
+#### Building the Arrow Client
+
+Clone this repository:
+```bash
+git clone https://github.com/angelcam/arrow-client.git arrow-client
+```
+
+Enter the directory:
+```bash
+cd arrow-client
+```
+
+Modify the second section of `build-static.sh` to look like this:
+
+```bash
+BUILD_HOST=x86_64-unknown-linux-gnu
+
+RUST_TARGET=arm-unknown-linux-musleabihf
+
+OPENSSL_TARGET=linux-armv4
+
+KERNEL_HEADERS_ARCH=arm
+
+# change this to 0 if you do not need the network scanning feature
+FEATURE_DISCOVERY=1
+
+TOOLCHAIN_PREFIX=arm-linux-gnueabihf-
+TOOLCHAIN_DIR=$SELF_DIR/../pi-tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64
+```
+
+and run the script:
+
+```bash
+bash build-static.sh
+```
+
+The script will download the MUSL, OpenSSL and libpcap libraries, build them, build the
+Arrow Client and link everything together. The script also strips the resulting binary 
+of all symbols to make it smaller. You will find the resulting binary in the 
+`target/arm-unknown-linux-musleabihf/release/` subdirectory. Put the binary into your 
+device and run the application with no arguments to see its usage.
+
+Please note that the resulting binary will be much bigger than a dynamically-linked one 
+because it will contain also all the libraries.
