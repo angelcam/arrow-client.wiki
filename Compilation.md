@@ -63,7 +63,13 @@ cargo build --release --features discovery
 ```
 
 You will find the resulting binary in the `target/release/` subdirectory. Run the 
-application without any argument to see its usage.
+application with no arguments to see its usage.
+
+Optionally, you can strip all the symbols from the binary to make it smaller:
+
+```bash
+strip target/release/arrow-client
+```
 
 ## Cross-compilation
 
@@ -190,6 +196,16 @@ cargo build --release --target arm-unknown-linux-gnueabihf
 or this command to build the Arrow Client **with** the network scanning feature:
 ```bash
 cargo build --release --features discovery --target arm-unknown-linux-gnueabihf
+```
+
+You will find the resulting binary in the `target/arm-unknown-linux-gnueabihf/release/` 
+subdirectory. Put the binary into your device along with `libssl.so*`, `libcrypto.so*` 
+and `libpcap.so*` (optional) and run the application with no arguments to see its usage.
+
+Optionally, you can strip all the symbols from the binary to make it smaller:
+
+```bash
+arm-linux-gnueabihf-strip target/arm-unknown-linux-gnueabihf/release/arrow-client
 ```
 
 ### Building a statically-linked binary
