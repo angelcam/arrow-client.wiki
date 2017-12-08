@@ -328,7 +328,7 @@ bash build-static.sh
 ```
 
 The script will download the MUSL, OpenSSL and libpcap libraries, build them, build the
-Arrow Client and link everything together. The script also strips the resulting binary 
+Arrow Client and link everything together. The script will also strip the resulting binary 
 of all symbols to make it smaller. You will find the resulting binary in the 
 `target/arm-unknown-linux-musleabihf/release/` subdirectory. Put the binary into your 
 device and run the application with no arguments to see its usage.
