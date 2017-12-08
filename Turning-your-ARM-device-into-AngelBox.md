@@ -146,4 +146,4 @@ sudo systemctl start arrow-box-led.service
 
 ### Connecting to Angelcam
 
-Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 and RTSP. Connect the camera to the same local network as your AngelBox, go to [my.angelcam.com/connect/diy-angelbox](https://my.angelcam.com/connect/diy-angelbox/) and **enter the MAC address of your AngelBox**.
+Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 over RTSP or MJPEG. Connect the camera to the same local network as your AngelBox, go to [my.angelcam.com/connect/diy-angelbox](https://my.angelcam.com/connect/diy-angelbox/) and **enter the MAC address of your AngelBox**.
