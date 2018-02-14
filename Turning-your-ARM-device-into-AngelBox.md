@@ -6,91 +6,32 @@ Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can
 
 ### Cloning SD card image
 
-Before continuing, you will need at least 2 GB micro SD card and our AngelBox image. The image can be downloaded from [here](https://github.com/angelcam/arrow-client/releases/latest). All Raspberry Pi images are named `angel-box-rpi-*.img.zip` and all Orange Pi Zero images are named `angel-box-opi-*.img.zip`.
+Before you continue, you will need the following:
 
-#### Windows
+* 2 GB micro SD card (or bigger),
+* Etcher,
+* our AngelBox image.
 
-1. Get [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/).
-2. Install it.
-3. Unzip the AngelBox SD card image.
-4. Plug in your SD card.
-5. Open Win32 Disk Imager.
-6. Select the SD card image and the device with your SD card.
-7. Click on the "Write" button and wait until the image is written.
-8. Unplug the SD card.
+Etcher is a multi-platform tool for cloning SD card images. You can download it from [etcher.io](https://etcher.io/). The AngelBox image can be downloaded from [here](https://github.com/angelcam/arrow-client/releases/latest). All Raspberry Pi images are named `angel-box-rpi-*.img.zip` and all Orange Pi Zero images are named `angel-box-opi-*.img.zip`. To clone the SD card image, follow these simple steps:
 
-#### OS X
-
-1. Unzip the AngelBox SD card image.
-2. Plug in your SD card.
-3. Open terminal.
-4. Identify the SD card device:
-   
-   ```bash
-   diskutil list
-   ```
-   
-5. Unmount the SD card:
-   
-   ```bash
-   diskutil unmountDisk /dev/{device}
-   ```
-   
-6. Write the SD card image into the SD card:
-   
-   ```bash
-   sudo dd bs=1M if=angel-box-rpi-2016-03-10.img of=/dev/{device}
-   ```
-   
-7. Eject the SD card:
-   
-   ```bash
-   sudo diskutil eject /dev/{device}
-   ```
-   
-8. Unplug the SD card.
-
-#### Linux
-
-1. Plug in your SD card.
-2. Open terminal.
-3. Unzip the AngelBox SD card image:
-   
-   ```bash
-   unzip angel-box-rpi-2016-03-10.img.zip
-   ```
-   
-4. Unmount the SD card (if mounted):
-   
-   ```bash
-   sudo umount /dev/{device}
-   ```
-   
-5. Write the SD card image to the SD card:
-   
-   ```bash
-   sudo dd bs=4M if=angel-box-rpi-2016-03-10.img of=/dev/{device}
-   ```
-   
-6. Empty the IO cache:
-   
-   ```bash
-   sync
-   ```
-   
-7. Unplug the SD card.
+1. Open Etcher.
+2. Select the AngelBox image.
+3. Plug in your SD card.
+4. Select the device with your SD card (unless it's already selected).
+5. Click on the "Flash!" button and wait until the image is written.
+6. Unplug the SD card.
 
 #### Post installation setup
 
-1. Plug the SD card into your Raspberry Pi.
-2. Connect the RPi to your local network using an ethernet cable.
-3. Power on the RPi.
+1. Plug the SD card into your device.
+2. Connect the device to your local network using an ethernet cable.
+3. Power on the device.
 4. Connect your workstation to the same local network.
-5. Change IP address of your network interface to 192.168.123.1 and mask to 255.255.255.0.
-6. Connect to the RPi using SSH (username: pi, password: arrow, address: 192.168.123.123).
+5. Find IP address of your device in the list of DHCP clients of your router OR change IP address of your workstation to 192.168.123.1 and mask to 255.255.255.0.
+6. Connect to the device using SSH (username: pi, password: arrow, address: 192.168.123.123 or the address assigned by DHCP).
    1. In Windows, you can use [PuTTY](http://www.putty.org/).
-   2. In OS X or Linux, open terminal and enter `ssh pi@192.168.123.123`.
-7. Get MAC address of your RPi and write it down somewhere:
+   2. In OS X or Linux, open terminal and enter `ssh pi@IP_ADDRESS`.
+7. Get MAC address of your device and write it down somewhere:
    
    ```bash
    cat /sys/class/net/eth0/address
@@ -102,16 +43,26 @@ Before continuing, you will need at least 2 GB micro SD card and our AngelBox im
    sudo raspi-config
    ```
    
-   1. Select "Expand Filesystem".
-   2. Confirm.
-   3. Finish.
-   4. Confirm device reboot.
+   1. Select "Advanced Options".
+   2. Select "Expand Filesystem".
+   3. Confirm.
+   4. Finish.
+   5. Confirm device reboot.
+
+9. **Orange Pi Zero only:** Expand the root filesystem to the whole SD card:
+
+   ```bash
+   sudo /etc/init.d/resize2fs start
+   sudo reboot
+   ```
 
 ### Installation from our APT repository
 
 For using the deb packages from our repository, you will need a running Debian Jessie based distribution on an ARM device, e.g. Raspbian Jessie on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
 
 ```bash
+sudo apt-get update
+sudo apt-get install dirmngr
 sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-keys 3CB6723D
 sudo sh -c 'echo "deb http://apt.angelcam.com/ stable main" > /etc/apt/sources.list.d/arrow.list'
 sudo apt-get update
@@ -125,7 +76,7 @@ sudo systemctl start arrow-box.service
 sudo systemctl stop arrow-box.service
 ```
 
-All logs go into syslog. If you need to modify the arrow-client startup parameters, you can modify them directly in the `/usr/bin/arrow-box` start script. To list all available parameters, run the following command:
+All logs go into syslog. If you need to modify the arrow-client startup parameters, you can modify them in the `/etc/default/arrow-box` file. To list all available parameters, run the following command:
 
 ```
 /usr/local/arrow-box/arrow-client
