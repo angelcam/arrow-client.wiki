@@ -1,5 +1,7 @@
 Along with other devices, we also have a package for Ubiquiti EdgeRouter X devices. Currently, we support mips and mipsel architectures, 64bit variants are not supported.
 
+## Installation
+
 Follow these instructions to turn your EdgeRouter X into an AngelBox:
 
 1. Connect to your device via SSH.
@@ -15,3 +17,36 @@ sudo apt-get install arrow-client
 5. Open "Angelcam Cloud" in the left menu.
 6. Click on the link "Connect cameras to Angelcam Cloud".
 7. After logging in into your Angelcam account, you will be able to select cameras from your local network and add them into your Angelcam dashboard.
+
+## Automatic updates
+
+If you'd like to keep your Arrow client updated, you can do it using a cron job. Put the following contents into `/etc/cron.daily/arrow-client`:
+
+```sh
+#!/bin/sh
+
+apt-get update
+
+# Let's make sure that dpkg recovers after a possible unsuccessful run.
+dpkg --configure -a --force-confdef --force-confold
+apt-get install -f -y \
+  -o Dpkg::Options::="--force-confdef" \
+  -o Dpkg::Options::="--force-confold"
+dpkg --configure -a --force-confdef --force-confold
+
+apt-get -y \
+  -o Dpkg::Options::="--force-confdef" \
+  -o Dpkg::Options::="--force-confold" \
+  --no-install-recommends \
+  install \
+    arrow-client \
+    ca-certificates \
+    libssl1.0.0 \
+    libpcap0.8
+```
+
+and change the file permissions:
+
+```sh
+sudo chmod 755 /etc/cron.daily/arrow-client
+```
