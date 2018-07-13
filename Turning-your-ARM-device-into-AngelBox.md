@@ -58,13 +58,13 @@ Etcher is a multi-platform tool for cloning SD card images. You can download it 
 
 ### Installation from our APT repository
 
-For using the deb packages from our repository, you will need a running Debian Jessie based distribution on an ARM device, e.g. Raspbian Jessie on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
+For using the deb packages from our repository, you will need a running Debian Stretch based distribution on an ARM device, e.g. Raspbian Stretch on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
 
 ```bash
 sudo apt-get update
 sudo apt-get install dirmngr
-sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-keys 3CB6723D
-sudo sh -c 'echo "deb http://apt.angelcam.com/ stable main" > /etc/apt/sources.list.d/arrow.list'
+sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-keys 7FBFBC65
+sudo sh -c 'echo "deb http://apt.angelcam.com/raspbian-stretch stable main" > /etc/apt/sources.list.d/arrow.list'
 sudo apt-get update
 sudo apt-get install arrow-box
 ```
