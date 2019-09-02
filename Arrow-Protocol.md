@@ -28,6 +28,7 @@ This document describes Arrow communication protocol used between Angelcam Arrow
  - [Procedures](#procedures)
    - [Pairing procedure](#pairing-procedure)
    - [Standard handshake procedure](#standard-handshake-procedure)
+ - [Sessions](#sessions)
  - [Revisions](#revisions)
 
 ### Roles
@@ -303,6 +304,18 @@ This procedure is used in case of a registration request received from an alread
 1. An Arrow Client attempts to connect to a well-known Arrow Service sending its UUID, passphrase and MAC address.
 2. The service verifies the passphrase and sends an ACK message.
 
+### Sessions
+
+An Arrow client MUST support multiple sessions per service. Every session is basically a separate connection to the service. This is the expected behaviour:
+
+1. If the client receives a message with unknown `svc_id`, it MUST respond with a HUP packet, where the `session_id` field will be set to the value from the received message.
+2. If the client receives a message with known `svc_id` but unknown `session_id`, it MUST create a new connection to the corresponding service. If the message contains any body, the body will be passed to the newly created connection. The connection will be used then for all following communication labelled with the given session ID.
+3. If the client receives a message where both `svc_id` and `session_id` are known to the client, it passes the message body to the corresponding connection (i.e. a connection that was previously opened for the session ID).
+4. If a session connection yields any data (i.e. the local service sends something), the data must be sent to the Arrow Service as Arrow Message body. The message MUST have the corresponding `svc_id` and `session_id` fields set correctly for the session.
+5. If the client receives a HUP packet from the Arrow Service, it MUST close the corresponding session connection.
+6. If a session connection gets closed by the corresponding local service, the client MUST send a HUP packet with the corresponding `svc_id` and `session_id` to the Arrow Service.
+7. If the client sends a message with `session_id` that is not known to the Arrow Service, the Arrow Service will respond with a HUP packet.
+
 ### Revisions
 
 | Revision | Description      |
@@ -313,3 +326,4 @@ This procedure is used in case of a registration request received from an alread
 | `v0.1.3` | added the *HTTP* and *TCP* service types |
 | `v1.0.0` | added scan report messages and support for optional message types in the Control Protocol |
 | `v1.1.0` | added the *MJPEG* and *Locked MJPEG* service types |
+| `v1.1.1` | added detailed explanation of session handling |
