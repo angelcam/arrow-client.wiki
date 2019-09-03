@@ -2,18 +2,19 @@ Over some time, we have identified a collection of the most frequent pains that 
 
 ## 1. You will need a persistent storage
 
-The Arrow Client generates a configuration file on its first start. Among other things, the configuration file contains a unique identifier of the client. **It is essential to store the configuration file in a persistent storage.** Otherwise, the identifier will be lost on every reboot of your device. By default, the configuration file is stored in `/etc/arrow/config.json`. You can change the location by using the `--config-file` parameter, e.g.:
+The Arrow Client generates two configuration files on its first start. Among other things, the configuration files contain a unique identifier of the client. **It is essential to store the configuration files in a persistent storage.** Otherwise, the identifier will be lost on every reboot of your device. By default, the configuration files are stored in `/etc/arrow`. You can change the location by using the `--config-file` and `--config-file-skel` parameters, e.g.:
 
 ```
 arrow-client arr-rs.angelcam.com:8900 \
     ... \
     --config-file=/my/location/config.json \
+    --config-file-skel=/my/location/config-skel.json \
     ...
 ```
 
-## 2. DO NOT include the configuration file in your firmware
+## 2. DO NOT include the configuration files in your firmware
 
-As already mentioned, the configuration file contains a unique identifier of the client. If you include a configuration file in your firmware, **all your devices will share the same identifier**. Our servers will not be able to distinguish your devices and **the devices will disconnect each other from our cloud**.
+As already mentioned, the configuration files contain a unique identifier of the client. If you include the configuration files in your firmware, **all your devices will share the same identifier**. Our servers will not be able to distinguish your devices and **the devices will disconnect each other from our cloud**.
 
 ## 3. Delete the Arrow Client configuration file on device factory reset
 
@@ -111,3 +112,29 @@ It is highly recommended to give your customers access to the logs produced by t
 Even though all MAC addresses should be unique by definition, we have already seen a few cases where devices shared their MAC addresses. MAC addresses are used as identifiers for pairing Arrow devices, so **it is really important for your devices to use MAC addresses assigned from your own private range and, most importantly, none of your devices may share a single MAC address**.
 
 Despite the fact that the process of pairing Arrow devices has been designed specifically to prevent attackers from hijacking cameras by guessing their MAC addresses, having more not-yet-paired devices sharing a single MAC address could cause some serious issues to the pairing process. In order to keep Angelcam services as secure as possible, **Angelcam servers will temporarily reject all connections from a specific MAC address whenever multiple devices with the same MAC address are detected**. This security measure will not affect devices that have been already paired with an Angelcam account.
+
+## 12. Use the so-called direct pairing method
+
+If possible, add a link to the web admin of your device that will simplify pairing with Angelcam Cloud for end users. Pairing using this link does not require entering MAC address of the device nor scanning a QR using a camera. The link should have the following format:
+
+```
+https://my.angelcam.com/connect/angelcam-ready-direct/{UUID}/
+```
+
+where `{UUID}` will be UUID of the particular Arrow client. You can get the UUID from the configuration files mentioned above.
+
+_**Warning: DO NOT** expose the configuration files via an HTTP server in your device!!! If you need to read the UUID from an HTTP endpoint, you can use the `--identity-file` option to create a file containing just the UUID and expose this file._
+
+It is also possible to put a sticker with QR code containing this link directly on your device or on a box.
+
+## 13. Use an h264 stream with a reasonable bitrate
+
+When selecting a stream for the Arrow client, pay attention to the video codec and overall bitrate of the stream. Angelcam currently supports h264 and MJPEG codecs. In order to avoid using the whole upload bandwidth of your customers' Internet connection, the bitrate should not be too high. A reasonable bitrate is around 1 Mbps.
+
+## 14. Limit your GoP size
+
+When using h264, the GoP size should not exceed 6 seconds.
+
+## 15. DO NOT start the client multiple times
+
+The client cannot run in multiple instances at the same time. You can use the `--lock-file` parameter to create a lock file that will prevent this.
