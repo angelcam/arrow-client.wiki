@@ -115,7 +115,7 @@ Despite the fact that the process of pairing Arrow devices has been designed spe
 
 ## 12. Use the so-called direct pairing method
 
-If possible, add a link to the web admin of your device that will simplify pairing with Angelcam Cloud for end users. Pairing using this link does not require entering MAC address of the device nor scanning a QR using a camera. The link should have the following format:
+If possible, add a link to the web admin of your device that will simplify pairing with Angelcam Cloud for end users. Pairing using this link does not require entering MAC address of the device nor scanning a QR code using a camera. The link should have the following format:
 
 ```
 https://my.angelcam.com/connect/angelcam-ready-direct/{UUID}/
