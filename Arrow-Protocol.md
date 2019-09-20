@@ -116,7 +116,7 @@ Registration request sent by client when a new connection is established. The me
     | uuid       | mac_addr   | passphrase | svc_table  |
     +------------+------------+------------+------------+
 
-- `uuid` - 16 octets; UUID identifying the Arrow Client
+- `uuid` - 16 octets; UUIDv4 identifying the Arrow Client (see RFC 4122)
 - `mac_addr` - 6 octets; MAC address of a client's network interface
 - `passphrase` - 16 octets; key for identity verification
 - `svc_table` - client's service table (see below for its structure)
