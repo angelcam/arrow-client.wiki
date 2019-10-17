@@ -11,7 +11,7 @@ If you want to generate as small executable as possible, use the following comma
 cargo build --release
 ```
 
-Currently, the size of the resulting binary will be around **3.3 MB** for ARM. This may be still huge for many devices. We recommend stripping the binary of all remaining symbols.
+Currently, the size of the resulting binary will be around **1.7 MB** for ARM. This may be still huge for many devices. We recommend stripping the binary of all remaining symbols.
 
 ### Stripping the binary
 
@@ -21,17 +21,17 @@ After compilation, you can do even more to make the binary smaller. You can stri
 strip -s arrow-client
 ```
 
-This step will reduce the size of the binary to **~880 kB** (!!!) without any additional costs.
+This step will reduce the size of the binary to **~570 kB** (!!!) without any additional costs.
 
 ### Compressing the binary
 
-Supposing 880 kB is still too much for you, you can make a compressed binary. There are basically two options. Both of them will cost you some RAM. The first option is using `gzexe`:
+Supposing 570 kB is still too much for you, you can make a compressed binary. There are basically two options. Both of them will cost you some RAM. The first option is using `gzexe`:
 
 ```bash
 gzexe arrow-client
 ```
 
-This will create a shell script with embedded binary data (the compressed executable). The size of the file will be **~430 kB**. In order to run such application, your system will need a shell and `gzip` for decompressing the executable. The executable will be decompressed into a temporary file which will be deleted soon after the application is started. However, the shell process will run together with the application the whole time. The shell process will be idle, so it will not consume any CPU time, but it requires some extra RAM. Depending on your system, the amount of required extra memory may vary between units and a few hundreds of kB.
+This will create a shell script with embedded binary data (the compressed executable). The size of the file will be **~300 kB**. In order to run such application, your system will need a shell and `gzip` for decompressing the executable. The executable will be decompressed into a temporary file which will be deleted soon after the application is started. However, the shell process will run together with the application the whole time. The shell process will be idle, so it will not consume any CPU time, but it requires some extra RAM. Depending on your system, the amount of required extra memory may vary between units and a few hundreds of kB.
 
 The second option is using `upx`:
 
@@ -39,4 +39,4 @@ The second option is using `upx`:
 upx -9 arrow-client
 ```
 
-This command will create a self-contained compressed executable. The size of the executable will be **~400 kB**. The application will need to allocate an extra block of memory where the inner executable will be decompressed. The amount of required extra memory will be around 1 MB.
+This command will create a self-contained compressed executable. The size of the executable will be **~290 kB**. The application will need to allocate an extra block of memory where the inner executable will be decompressed. The amount of required extra memory will be around 600 kB.
