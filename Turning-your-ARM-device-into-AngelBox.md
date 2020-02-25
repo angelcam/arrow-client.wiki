@@ -1,4 +1,4 @@
-Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2/3 and Orange Pi Zero or you can also use our APT repository to install Arrow Client into an existing system.
+Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2/3/4 and Orange Pi Zero or you can also use our APT repository to install Arrow Client into an existing system.
 
 - [Cloning SD card image](#cloning-sd-card-image)
 - [Installation from our APT repository](#installation-from-our-apt-repository)
@@ -58,7 +58,7 @@ Etcher is a multi-platform tool for cloning SD card images. You can download it 
 
 ### Installation from our APT repository
 
-For using the deb packages from our repository, you will need a running Debian Stretch based distribution on an ARM device, e.g. Raspbian Stretch on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
+For using the deb packages from our repository, you will need a running Debian Stretch/Buster based distribution on an ARM device, e.g. Raspbian Buster on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
 
 ```bash
 sudo apt-get update
