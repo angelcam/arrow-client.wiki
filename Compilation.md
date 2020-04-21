@@ -114,8 +114,8 @@ target system or compile your own version.
 
 For simplicity, we will focus here on building the Arrow Client for Raspberry 
 Pi. You can modify these steps quite easily for other devices. Please note that 
-there is also a detailed [guide](https://github.com/angelcam/arrow-client/wiki/Compilation-for-OpenWrt-and-LEDE) 
-focused on building the Arrow Client for OpenWrt and LEDE.
+there is also a detailed [guide](https://github.com/angelcam/arrow-client/wiki/Compilation-for-OpenWrt) 
+focused on building the Arrow Client for OpenWrt.
 
 In order to build the Arrow Client for Raspberry Pi, follow these steps:
 
