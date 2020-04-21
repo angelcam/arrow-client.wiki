@@ -80,7 +80,7 @@ Arrow Client. You can either build a statically-linked binary or a
 dynamically-linked one.
 
 We recommend building dynamically linked binaries unless your build target is 
-not supported by Rust. Follow [this link](https://forge.rust-lang.org/platform-support.html) 
+not supported by Rust. Follow [this link](https://forge.rust-lang.org/release/platform-support.html) 
 to see the list of all targets supported by Rust. If your target is not supported 
 but your CPU is, you can link the Arrow Client statically with MUSL.
 
