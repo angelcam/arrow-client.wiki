@@ -82,7 +82,7 @@ All logs go into syslog. If you need to modify the arrow-client startup paramete
 /usr/local/arrow-box/arrow-client
 ```
 
-Optionally you can also install the `arrow-box-utils` package. The package contains a cron job that will keep your client up to date and there is also a service that can use one of the RPi LEDs as an Arrow Client connection status indicator. To install the additional package, enter the following command:
+Optionally you can also install the `arrow-box-utils` package. The package contains a cron job that will keep your client up to date, there is also a service that can use one of the RPi LEDs as an Arrow Client connection status indicator and, finally, there is a service that can transform your AngelBox into a cloud speaker. To install the additional package, enter the following command:
 
 ```bash
 sudo apt-get install arrow-box-utils
@@ -93,6 +93,13 @@ To enable the connection status indicator:
 ```bash
 sudo systemctl enable arrow-box-led.service
 sudo systemctl start arrow-box-led.service
+```
+
+To enable the cloud speaker service:
+
+```bash
+sudo systemctl enable arrow-box-api.service
+sudo systemctl start arrow-box-api.service
 ```
 
 ### Connecting to Angelcam
