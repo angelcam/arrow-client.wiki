@@ -63,7 +63,7 @@ For using the deb packages from our repository, you will need a running Debian S
 ```bash
 sudo apt-get update
 sudo apt-get install dirmngr
-sudo apt-key adv --keyserver hkps://keys.openpgp.org --recv-keys 382B7B1C7F1838240D9DF4E1A244DAA87FBFBC65
+sudo apt-key adv --keyserver keys.openpgp.org --recv-keys 382B7B1C7F1838240D9DF4E1A244DAA87FBFBC65
 sudo sh -c 'echo "deb http://apt.angelcam.com/raspbian-stretch stable main" > /etc/apt/sources.list.d/arrow.list'
 sudo apt-get update
 sudo apt-get install arrow-box
