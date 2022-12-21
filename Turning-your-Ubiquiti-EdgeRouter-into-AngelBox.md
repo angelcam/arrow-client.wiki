@@ -7,7 +7,7 @@ Follow these instructions to turn your EdgeRouter X into an AngelBox:
 1. Connect to your device via SSH.
 2. For 1.x firmwares, type the following commands to install the package:
 ```
-sudo apt-key adv --keyserver hkp://keys.gnupg.net --recv-keys 7FBFBC65
+curl -k https://keys.openpgp.org/vks/v1/by-fingerprint/382B7B1C7F1838240D9DF4E1A244DAA87FBFBC65 | sudo apt-key add -
 sudo sh -c 'echo "deb http://apt.angelcam.com/edgeos-wheezy/ stable main" > /etc/apt/sources.list.d/arrow.list'
 sudo apt-get update
 sudo apt-get install arrow-client
