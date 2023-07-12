@@ -1,4 +1,4 @@
-This document describes Arrow communication protocol used between Angelcam Arrow Services and Arrow Client. It is a binary protocol with minimal overhead designed to encapsulate multiple connections to different services within a target network. The protocol allows to **easily connect different kinds of local services into the Angelcam cloud** without the need of public IP address and setting up port forwarding on the edge of the target network. Despite providing access to user's local services, the protocol is secure. **It does not open the whole target network**, only those services passed explicitly by the client. The whole communication between the Arrow Client and Arrow Services is **secured using TLS v1.2**.
+This document describes Arrow communication protocol used between Angelcam Arrow Services and Arrow Client. It is a binary protocol with minimal overhead designed to encapsulate multiple connections to different services within a target network. The protocol allows to **easily connect different kinds of local services into the Angelcam cloud** without the need of a public IP address and setting up port forwarding on the edge of the target network. Despite providing access to user's local services, the protocol is secure. **It does not open the whole target network**, only those services passed explicitly by the client. The whole communication between the Arrow Client and Arrow Services is **secured using TLS v1.2 or newer**.
 
 ### Contents
 
@@ -20,6 +20,8 @@ This document describes Arrow communication protocol used between Angelcam Arrow
      - [STATUS message](#status-message)
      - [GET_SCAN_REPORT message](#get_scan_report-message)
      - [SCAN_REPORT message](#scan_report-message)
+     - [DATA_ACK message](#data_ack-message)
+     - [CONNECT message](#connect-message)
      - [Service table structure](#service-table-structure)
      - [Service types](#service-types)
      - [Status flags](#status-flags)
@@ -48,7 +50,7 @@ It is a client application running within a target network. It might be configur
 
 ### Communication channel
 
-Communication channel between Arrow Client and an Arrow Service is a regular TCP connection secured by TLS v1.2. Identity of the Arrow Service is verified using a CA certificate. Arrow Clients are identified by their UUID and a passphrase. Both the UUID and the passphrase are generated directly by the clients on their first boot. Arrow Services store only the clients' UUID and salted SHA-256 fingerprint of their passphrase. Identity of a client is verified only once for each added Arrow device using so-called *Pairing Procedure* (see below).
+Communication channel between Arrow Client and an Arrow Service is a regular TCP connection secured by TLS v1.2 or newer. Identity of the Arrow Service is verified using a CA certificate. Arrow Clients are identified by their UUID and a key. Both the UUID and the key are generated directly by clients on their first boot. Arrow Services store only the clients' UUID and salted SHA-256 fingerprint of their key. Identity of a client is verified only once for each added Arrow device using so-called *Pairing Procedure* (see below).
 
 ### Messages
 
@@ -96,6 +98,8 @@ Length of the `data` part can be determined from the corresponding Arrow Message
 | STATUS          | `0x0009` |          |        | &bull; | none              |
 | GET_SCAN_REPORT | `0x000a` | &bull;   | &bull; |        | SCAN_REPORT       |
 | SCAN_REPORT     | `0x000b` |          |        | &bull; | none              |
+| DATA_ACK        | `0x000c` |          | &bull; | &bull; | none              |
+| CONNECT         | `0x000d` |          | &bull; |        | none              |
 
 Note that some message types are optional. Client implementations does not have to handle such messages. However, clients MUST respond to all unknown messages by sending an ACK message with the UNSUPPORTED_METHOD error code.
 
@@ -109,16 +113,26 @@ Ping request used for connection health checks. It is periodically sent by both 
 
 ##### REGISTER message
 
-Registration request sent by client when a new connection is established. The message contains client credentials and service table. ACK is expected. The message has the following structure:
+Registration request sent by a client when a new connection is established. The message contains client credentials, optional extended info and a service table. ACK is expected. The message has the following structure:
 
-    0           128          176          304 
-    +------------+------------+------------+------------+
-    | uuid       | mac_addr   | passphrase | svc_table  |
-    +------------+------------+------------+------------+
+    0            128           256           304           320           352
+    +-------------+-------------+-------------+-------------+-------------+
+    | uuid        | key         | mac_addr    | window_size | flags       |
+    +-------------+-------------+-------------+-------------+-------------+
+    352
+    +---------------------------------------------------------------------+
+    | extended_info                                                       |
+    +---------------------------------------------------------------------+
+    | svc_table                                                           |
+    +---------------------------------------------------------------------+
 
 - `uuid` - 16 octets; UUIDv4 identifying the Arrow Client (see RFC 4122)
+- `key` - 16 octets; key for identity verification
 - `mac_addr` - 6 octets; MAC address of a client's network interface
-- `passphrase` - 16 octets; key for identity verification
+- `window_size` - unsigned integer; session capacity minus 1 (setting `window_size` to 255 means that either side can send 256 bytes into a session channel)
+- `flags` - unsigned integer; client flags
+  - `0x0001` - the client can be used as a gateway (i.e. it will accept connection requests even for non-localhost services)
+- `extended_info` - null-terminated string; optional JSON containing more data about the client
 - `svc_table` - client's service table (see below for its structure)
 
 ##### REDIRECT message
@@ -211,6 +225,30 @@ And every host record have the following structure:
 - `ip_addr` - 16 octets; left-aligned IP address of the host
 - `port_count` - unsigned integer; number of open ports
 - `port_i` - unsigned integer; open port
+
+##### DATA_ACK message
+
+A message sent by either side to allow more session data to be sent by the other side. The message has the following structure:
+
+    0              8              32             64
+    +--------------+--------------+--------------+
+    | reserved     | session_id   | length       |
+    +--------------+--------------+--------------+
+
+* `session_id` - unsigned integer; session ID
+* `length` - unsigned integer; number of additional bytes that can be sent by the receiver of this message
+
+##### CONNECT message
+
+Message initiating a new session. The message has the following structure:
+
+    0              16             24             48
+    +--------------+--------------+--------------+
+    | svc_id       | reserved     | session_id   |
+    +--------------+--------------+--------------+
+
+* `svc_id` - unsigned integer; service ID (see the service table below)
+* `session_id` - unsigned integer; session ID (generated by the Arrow Service)
 
 ##### Service table structure
 
@@ -306,15 +344,21 @@ This procedure is used in case of a registration request received from an alread
 
 ### Sessions
 
-An Arrow client MUST support multiple sessions per service. Every session is basically a separate connection to the service. This is the expected behaviour:
+An Arrow client MUST support multiple sessions per service. Every session is basically a separate connection to the service. This is the expected behavior:
 
-1. If the client receives a message with unknown `svc_id`, it MUST respond with a HUP packet, where the `session_id` field will be set to the value from the received message.
-2. If the client receives a message with known `svc_id` but unknown `session_id`, it MUST create a new connection to the corresponding service. If the message contains any body, the body will be passed to the newly created connection. The connection will be used then for all following communication labelled with the given session ID.
-3. If the client receives a message where both `svc_id` and `session_id` are known to the client, it passes the message body to the corresponding connection (i.e. a connection that was previously opened for the session ID).
-4. If a session connection yields any data (i.e. the local service sends something), the data must be sent to the Arrow Service as Arrow Message body. The message MUST have the corresponding `svc_id` and `session_id` fields set correctly for the session.
-5. If the client receives a HUP packet from the Arrow Service, it MUST close the corresponding session connection.
-6. If a session connection gets closed by the corresponding local service, the client MUST send a HUP packet with the corresponding `svc_id` and `session_id` to the Arrow Service.
-7. If the client sends a message with `session_id` that is not known to the Arrow Service, the Arrow Service will respond with a HUP packet.
+1. If the client receives a CONNECT message with unknown `svc_id`, it MUST respond with a HUP packet, where the `session_id` field will be set to the value from the received message.
+2. If the client receives a CONNECT message with known `svc_id` but unknown `session_id`, it MUST create a new connection to the corresponding service. The connection will be used then for all following communication labelled with the given session ID.
+3. If the client receives a CONNECT message with known `svc_id` and `session_id` that has already been associated with a different connection, it MUST respond with a HUP packet, where the `session_id` field will be set to the value from the received message.
+4. If the client receives a data message with unknown `session_id`, it MUST respond with a HUP packet, where the `session_id` field will be set to the value from the received message.
+5. If the client receives a data message with a known `session_id`, it passes the message body to the corresponding connection (i.e. a connection that was previously opened for the session ID).
+6. If a session connection yields any data (i.e. the local service sends something), the data must be sent to the Arrow Service as Arrow Message body. The message MUST have the corresponding `svc_id` and `session_id` fields set correctly for the session.
+7. If the client receives a HUP packet from the Arrow Service, it MUST close the corresponding session connection.
+8. If a session connection gets closed by the corresponding local service, the client MUST send a HUP packet with the corresponding `svc_id` and `session_id` to the Arrow Service.
+9. If the client sends a message with `session_id` that is not known to the Arrow Service, the Arrow Service will respond with a HUP packet.
+
+#### Flow control
+
+Each side is allowed to send only a certain amount of data into the session channel. This is the session capacity. The exact capacity is specified by the client as `window_size` in the REGISTER message. It is an error to send more data into the session channel and the remote peer MUST respond with a HUP message in such situation. Once either side is ready to receive more data (e.g. after forwarding its internal buffer to the corresponding connection), it SHOULD send a DATA_ACK message specifying the number of additional bytes it is willing to accept.
 
 ### Revisions
 
@@ -327,3 +371,4 @@ An Arrow client MUST support multiple sessions per service. Every session is bas
 | `v1.0.0` | added scan report messages and support for optional message types in the Control Protocol |
 | `v1.1.0` | added the *MJPEG* and *Locked MJPEG* service types |
 | `v1.1.1` | added detailed explanation of session handling |
+| `v2.0.0` | added session flow control and extended REGISTER message |
