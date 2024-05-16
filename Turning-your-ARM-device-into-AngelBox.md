@@ -1,4 +1,4 @@
-Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2/3/4 and Orange Pi Zero or you can also use our APT repository to install Arrow Client into an existing system.
+Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can have one for free! We offer you a complete SD card image for Raspberry Pi 2/3/4 or you can also use our APT repository to install Arrow Client into an existing Debian based ARM system.
 
 - [Cloning SD card image](#cloning-sd-card-image)
 - [Installation from our APT repository](#installation-from-our-apt-repository)
