@@ -36,12 +36,12 @@ Our Arrow Servers are accessible at:
 arr-rs.angelcam.com:8900
 ```
 
-This is the address your client should connect to. You will also need a CA certificate to verify server's identity. Currently, we use a self signed certificate. You can find it in this repository. The certificate will be later replaced by a proper EV certificate, so you should also tell the client where it can find the CA certificates in your system. The application requires root privileges in order to access your network interfaces. All logs can be found in your syslog. Assuming you are logged-in as root and the `arrow-client` is in your `PATH`, you can use a command like this:
+This is the address your client should connect to. You will also need a CA certificate to verify server's identity. You can find Angelcam root certificates in the root of this repository. The application requires root privileges in order to access your network interfaces. All logs can be found in your syslog. Assuming you are logged-in as root and the `arrow-client` is in your `PATH`, you can use a command like this:
 
 ```bash
 arrow-client arr-rs.angelcam.com:8900 \
-    -c /usr/share/ca-certificates \
-    -c ca.pem \
+    -c root-g1.pem \
+    -c root-g2.pem \
     -r "rtsp://localhost/webcam.264"
 ```
 
