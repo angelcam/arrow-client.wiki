@@ -81,39 +81,25 @@ arrow-client arr-rs.angelcam.com:8900 \
     ...
 ```
 
-## 7. Include all common CA certificates in your firmware
-
-**We strongly encourage you to include all common CA certificates in your firmware** and pass them to the Arrow Client on its start. You can get the certificates from [here](https://packages.debian.org/search?keywords=ca-certificates). If you use only the certificate from this repository, your devices will stop working with Angelcam if we change the certificate used by our servers.
-
-For example, let's say you have the common CA certificates in `/usr/share/ca-certificates` and the certificate from this repository is in the current working directory. You can start the Arrow Client like this:
-
-```
-arrow-client arr-rs.angelcam.com:8900 \
-    ... \
-    -c ca.pem \
-    -c /usr/share/ca-certificates \
-    ...
-```
-
-## 8. Make sure that the system time is set correctly in your device
+## 7. Make sure that the system time is set correctly in your device
 
 Make sure that the system time in your device is set correctly before starting the Arrow Client. (You can use some of the free NTP services for example.) If you start the Arrow Client with invalid system time, the certificate validation will fail and the client will not be able to connect to Angelcam.
 
-## 9. Make sure that DHCP client is enabled by default
+## 8. Make sure that DHCP client is enabled by default
 
 To make your device really plug and play, you should make sure that the DHCP client is enabled by default in your device.
 
-## 10. Help your users to diagnose their problems
+## 9. Help your users to diagnose their problems
 
 It is highly recommended to give your customers access to the logs produced by the Arrow Client (e.g. in a web interface of your device). It will help you, your customers and our support team to diagnose potential connection problems. By default, the Arrow Client sends all its log messages into syslog. You can switch it to the standard error output using the `--log-stderr` or `--log-stderr-pretty` parameters.
 
-## 11. Make sure that all your devices have unique MAC addresses
+## 10. Make sure that all your devices have unique MAC addresses
 
 Even though all MAC addresses should be unique by definition, we have already seen a few cases where devices shared their MAC addresses. MAC addresses are used as identifiers for pairing Arrow devices, so **it is really important for your devices to use MAC addresses assigned from your own private range and, most importantly, none of your devices may share a single MAC address**.
 
 Despite the fact that the process of pairing Arrow devices has been designed specifically to prevent attackers from hijacking cameras by guessing their MAC addresses, having more not-yet-paired devices sharing a single MAC address could cause some serious issues to the pairing process. In order to keep Angelcam services as secure as possible, **Angelcam servers will temporarily reject all connections from a specific MAC address whenever multiple devices with the same MAC address are detected**. This security measure will not affect devices that have been already paired with an Angelcam account.
 
-## 12. Use the so-called direct pairing method
+## 11. Use the so-called direct pairing method
 
 If possible, add a link to the web admin of your device that will simplify pairing with Angelcam Cloud for end users. Pairing using this link does not require entering MAC address of the device nor scanning a QR code using a camera. The link should have the following format:
 
@@ -127,14 +113,14 @@ _**Warning: DO NOT** expose the configuration files via an HTTP server in your d
 
 It is also possible to put a sticker with QR code containing this link directly on your device or on a box.
 
-## 13. Use an h264 stream with a reasonable bitrate
+## 12. Use an h264 stream with a reasonable bitrate
 
 When selecting a stream for the Arrow client, pay attention to the video codec and overall bitrate of the stream. Angelcam currently supports h264 and MJPEG codecs. In order to avoid using the whole upload bandwidth of your customers' Internet connection, the bitrate should not be too high. A reasonable bitrate is around 1 Mbps.
 
-## 14. Limit your GoP size
+## 13. Limit your GoP size
 
 When using h264, the GoP size should not exceed 6 seconds.
 
-## 15. DO NOT start the client multiple times
+## 14. DO NOT start the client multiple times
 
 The client cannot run in multiple instances at the same time. You can use the `--lock-file` parameter to create a lock file that will prevent this.
