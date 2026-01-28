@@ -40,9 +40,8 @@ This is the address your client should connect to. You will also need a CA certi
 
 ```bash
 arrow-client arr-rs.angelcam.com:8900 \
-    -c root-g1.pem \
     -c root-g2.pem \
-    -r "rtsp://localhost/webcam.264"
+    -R "rtsp://localhost/webcam.264"
 ```
 
 For more options, start the application without any arguments.
