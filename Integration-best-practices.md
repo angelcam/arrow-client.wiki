@@ -7,8 +7,8 @@ The Arrow Client generates two configuration files on its first start. Among oth
 ```
 arrow-client arr-rs.angelcam.com:8900 \
     ... \
-    --config-file=/my/location/config.json \
-    --config-file-skel=/my/location/config-skel.json \
+    --config-file /my/location/config.json \
+    --config-file-skel /my/location/config-skel.json \
     ...
 ```
 
@@ -56,7 +56,7 @@ This is a wrong way how to start the Arrow Client:
 ```
 arrow-client arr-rs.angelcam.com:8900 \
     ... \
-    -r rtsp://192.168.1.100/live/sdp \
+    -R rtsp://192.168.1.100/live/sdp \
     ...
 ```
 
@@ -65,7 +65,7 @@ This is the preferred way:
 ```
 arrow-client arr-rs.angelcam.com:8900 \
     ... \
-    -r rtsp://127.0.0.1/live/sdp \
+    -R rtsp://127.0.0.1/live/sdp \
     ...
 ```
 
@@ -76,8 +76,8 @@ The Angelcam web can work as a proxy for web interface of your device. This way,
 ```
 arrow-client arr-rs.angelcam.com:8900 \
     ... \
-    -r rtsp://127.0.0.1/live/sdp \
-    -h 127.0.0.1:80 \
+    -R rtsp://127.0.0.1/live/sdp \
+    -H 127.0.0.1:80 \
     ...
 ```
 
