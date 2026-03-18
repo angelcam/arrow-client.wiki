@@ -44,9 +44,8 @@ Raspberry Pi Imager is a multi-platform tool for cloning Raspberry Pi SD card im
 For using the deb packages from our repository, you will need a running Debian Stretch/Buster/Bullseye/Bookworm/Trixie based distribution on an ARM device, e.g. Raspberry Pi OS Trixie on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
 
 ```bash
-sudo apt-get update
-sudo apt-get install dirmngr
-sudo apt-key adv --keyserver keys.openpgp.org --recv-keys 382B7B1C7F1838240D9DF4E1A244DAA87FBFBC65
+curl -fsSL http://apt.angelcam.com/gpg/angelcam.asc \
+    | gpg --dearmor > /etc/apt/trusted.gpg.d/angelcam-archive-stable.gpg
 
 # For Debian Stretch/Buster/Bullseye:
 sudo sh -c 'echo "deb http://apt.angelcam.com/raspbian-stretch stable main" > /etc/apt/sources.list.d/arrow.list'
