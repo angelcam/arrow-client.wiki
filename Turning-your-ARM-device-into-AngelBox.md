@@ -14,14 +14,14 @@ Before you continue, you will need the following:
 
 Raspberry Pi Imager is a multi-platform tool for cloning Raspberry Pi SD card images. You can download it from [raspberrypi.com](https://www.raspberrypi.com/software/). The AngelBox image can be downloaded from [here](https://github.com/angelcam/arrow-client/releases/latest). All Raspberry Pi images are named `angel-box-rpi-*.img.zip`. To clone the SD card image, follow these simple steps:
 
-1. Raspberry Pi Imager.
+1. Open Raspberry Pi Imager.
 2. Click on the "Choose OS" button and select the "Use custom" option.
-2. Select the AngelBox image.
-3. Plug in your SD card.
-4. Click on the "Choose Storage" button and select the SD card.
-5. Click on the "Next" button and customize the settings (if needed).
+3. Select the AngelBox image.
+4. Plug in your SD card.
+5. Click on the "Choose Storage" button and select the SD card.
+6. Click on the "Next" button and customize the settings (if needed).
 7. Wait until the flashing is done.
-6. Unplug the SD card.
+8. Unplug the SD card.
 
 #### Post installation setup
 
