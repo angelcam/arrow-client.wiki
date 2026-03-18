@@ -8,23 +8,25 @@ Are you interested in our [AngelBox](https://www.angelcam.com/angelbox)? You can
 
 Before you continue, you will need the following:
 
-* 2 GB micro SD card (or bigger),
-* Etcher,
+* 4 GB micro SD card (or bigger),
+* Raspberry Pi Imager,
 * our AngelBox image.
 
-Etcher is a multi-platform tool for cloning SD card images. You can download it from [etcher.io](https://etcher.io/). The AngelBox image can be downloaded from [here](https://github.com/angelcam/arrow-client/releases/latest). All Raspberry Pi images are named `angel-box-rpi-*.img.zip` and all Orange Pi Zero images are named `angel-box-opi-*.img.zip`. To clone the SD card image, follow these simple steps:
+Raspberry Pi Imager is a multi-platform tool for cloning Raspberry Pi SD card images. You can download it from [raspberrypi.com](https://www.raspberrypi.com/software/). The AngelBox image can be downloaded from [here](https://github.com/angelcam/arrow-client/releases/latest). All Raspberry Pi images are named `angel-box-rpi-*.img.zip`. To clone the SD card image, follow these simple steps:
 
-1. Open Etcher.
+1. Raspberry Pi Imager.
+2. Click on the "Choose OS" button and select the "Use custom" option.
 2. Select the AngelBox image.
 3. Plug in your SD card.
-4. Select the device with your SD card (unless it's already selected).
-5. Click on the "Flash!" button and wait until the image is written.
+4. Click on the "Choose Storage" button and select the SD card.
+5. Click on the "Next" button and customize the settings (if needed).
+7. Wait until the flashing is done.
 6. Unplug the SD card.
 
 #### Post installation setup
 
 1. Plug the SD card into your device.
-2. Connect the device to your local network using an ethernet cable.
+2. Connect the device to your local network using an Ethernet cable.
 3. Power on the device.
 4. Connect your workstation to the same local network.
 5. Find IP address of your device in the list of DHCP clients of your router OR change IP address of your workstation to 192.168.123.1 and mask to 255.255.255.0.
@@ -36,43 +38,24 @@ Etcher is a multi-platform tool for cloning SD card images. You can download it 
    ```bash
    cat /sys/class/net/eth0/address
    ```
-   
-8. **Raspberry Pi only:** Expand the root filesystem to the whole SD card:
-   
-   ```bash
-   sudo raspi-config
-   ```
-   
-   1. Select "Advanced Options".
-   2. Select "Expand Filesystem".
-   3. Confirm.
-   4. Finish.
-   5. Confirm device reboot.
-
-9. **Orange Pi Zero only:** Expand the root filesystem to the whole SD card:
-
-   ```bash
-   sudo /etc/init.d/resize2fs start
-   sudo reboot
-   ```
 
 ### Installation from our APT repository
 
-For using the deb packages from our repository, you will need a running Debian Jessie/Stretch/Buster/Bullseye/Bookworm based distribution on an ARM device, e.g. Raspberry Pi OS Bullseye on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
+For using the deb packages from our repository, you will need a running Debian Stretch/Buster/Bullseye/Bookworm/Trixie based distribution on an ARM device, e.g. Raspberry Pi OS Trixie on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
 
 ```bash
 sudo apt-get update
 sudo apt-get install dirmngr
 sudo apt-key adv --keyserver keys.openpgp.org --recv-keys 382B7B1C7F1838240D9DF4E1A244DAA87FBFBC65
 
-# For Debian Jessie:
-sudo sh -c 'echo "deb http://apt.angelcam.com/ stable main" > /etc/apt/sources.list.d/arrow.list'
-
 # For Debian Stretch/Buster/Bullseye:
 sudo sh -c 'echo "deb http://apt.angelcam.com/raspbian-stretch stable main" > /etc/apt/sources.list.d/arrow.list'
 
 # For Debian Bookworm:
 sudo sh -c 'echo "deb http://apt.angelcam.com/rpios-bookworm stable main" > /etc/apt/sources.list.d/arrow.list'
+
+# For Debian Trixie:
+sudo sh -c 'echo "deb http://apt.angelcam.com/rpios-trixie stable main" > /etc/apt/sources.list.d/arrow.list'
 
 sudo apt-get update
 sudo apt-get install arrow-box
