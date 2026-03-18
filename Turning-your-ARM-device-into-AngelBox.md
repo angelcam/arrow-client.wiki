@@ -45,7 +45,7 @@ For using the deb packages from our repository, you will need a running Debian S
 
 ```bash
 curl -fsSL http://apt.angelcam.com/gpg/angelcam.asc \
-    | gpg --dearmor > /etc/apt/trusted.gpg.d/angelcam-archive-stable.gpg
+    | sudo gpg --dearmor > /etc/apt/trusted.gpg.d/angelcam-archive-stable.gpg
 
 # For Debian Stretch/Buster/Bullseye:
 sudo sh -c 'echo "deb http://apt.angelcam.com/raspbian-stretch stable main" > /etc/apt/sources.list.d/arrow.list'
