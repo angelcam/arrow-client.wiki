@@ -5,12 +5,12 @@ Angelcam Connector (a.k.a. Arrow Client) is an application designed to simplify 
 - Automatic RTSP and MJPEG service discovery
 - Zero-conf IP camera connection
 - Remote access to HTTP-based IP camera admin interfaces
-- Connection to Angelcam cloud services secured using TLS v1.2
+- Connection to Angelcam cloud services secured using TLS v1.2 or later
 - Secure pairing with your Angelcam account
 
 ### Dependencies
 
 This application requires the following native libraries:
 
-- OpenSSL 1.0.x or 1.1.x
+- OpenSSL 1.1.x or later
 - libpcap 1.6.x or later
