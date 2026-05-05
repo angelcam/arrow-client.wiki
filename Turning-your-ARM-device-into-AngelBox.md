@@ -19,9 +19,10 @@ Raspberry Pi Imager is a multi-platform tool for cloning Raspberry Pi SD card im
 3. Select the AngelBox image.
 4. Plug in your SD card.
 5. Click on the "Choose Storage" button and select the SD card.
-6. Click on the "Next" button and customize the settings (if needed).
-7. Wait until the flashing is done.
-8. Unplug the SD card.
+6. Click on the "Next" button.
+7. Configure default username and password and enable SSH.
+8. Wait until the flashing is done.
+9. Unplug the SD card.
 
 #### Post installation setup
 
@@ -30,7 +31,7 @@ Raspberry Pi Imager is a multi-platform tool for cloning Raspberry Pi SD card im
 3. Power on the device.
 4. Connect your workstation to the same local network.
 5. Find IP address of your device in the list of DHCP clients of your router OR change IP address of your workstation to 192.168.123.1 and mask to 255.255.255.0.
-6. Connect to the device using SSH (username: pi, password: arrow, address: 192.168.123.123 or the address assigned by DHCP).
+6. Connect to the device using SSH (address: 192.168.123.123 or the address assigned by DHCP).
    1. In Windows, you can use [PuTTY](http://www.putty.org/).
    2. In OS X or Linux, open terminal and enter `ssh pi@IP_ADDRESS`.
 7. Get MAC address of your device and write it down somewhere:
@@ -41,7 +42,9 @@ Raspberry Pi Imager is a multi-platform tool for cloning Raspberry Pi SD card im
 
 ### Installation from our APT repository
 
-For using the deb packages from our repository, you will need a running Debian Stretch/Buster/Bullseye/Bookworm/Trixie based distribution on an ARM device, e.g. Raspberry Pi OS Trixie on Raspberry Pi. Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
+For using the deb packages from our repository, you will need a running Debian Stretch/Buster/Bullseye/Bookworm/Trixie based distribution on an ARM device, e.g. Raspberry Pi OS Trixie on Raspberry Pi. Please note that right now we support only 32-bit ARM.
+
+Log in to your device (either directly or using SSH) and enter the following commands into the terminal:
 
 ```bash
 curl -fsSL http://apt.angelcam.com/gpg/angelcam.asc \
