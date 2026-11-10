@@ -115,13 +115,13 @@ It is also possible to put a sticker with QR code containing this link directly 
 
 If you cannot add the link, tell your users where to find the UUID of their device (for example, show it in the web admin). They can enter it at [my.angelcam.com/connect/angelcam-ready-device](https://my.angelcam.com/connect/angelcam-ready-device/), which also does not require scanning a QR code. Pairing by the MAC address at [my.angelcam.com/connect/angelcam-ready-device-mac](https://my.angelcam.com/connect/angelcam-ready-device-mac/) is the least recommended option: it can be completed only if the camera is working and able to read a QR code shown on the user's screen.
 
-## 12. Use an h264 stream with a reasonable bitrate
+## 12. Use an H.264 or H.265 stream with a reasonable bitrate
 
-When selecting a stream for the Arrow client, pay attention to the video codec and overall bitrate of the stream. Angelcam currently supports h264 and MJPEG codecs. In order to avoid using the whole upload bandwidth of your customers' Internet connection, the bitrate should not be too high. A reasonable bitrate is around 1 Mbps.
+When selecting a stream for the Arrow client, pay attention to the video codec and overall bitrate of the stream. Angelcam currently supports H.264, H.265 and MJPEG codecs. In order to avoid using the whole upload bandwidth of your customers' Internet connection, the bitrate should not be too high. A reasonable bitrate is around 1 Mbps.
 
 ## 13. Limit your GoP size
 
-When using h264, the GoP size should not exceed 6 seconds.
+When using H.264 or H.265, the GoP size should not exceed 6 seconds.
 
 ## 14. DO NOT start the client multiple times
 

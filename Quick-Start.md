@@ -24,7 +24,7 @@ sudo cp mjpeg-paths /etc/arrow/mjpeg-paths
 
 ## Application usage
 
-First of all, you will need an RTSP server with H.264 video stream and RTP over TCP support. Alternatively, you can also use an HTTP server with an MJPEG stream. Let us suppose the stream is accessible at:
+First of all, you will need an RTSP server with an H.264 or H.265 video stream and RTP over TCP support. Alternatively, you can also use an HTTP server with an MJPEG stream. Let us suppose the stream is accessible at:
 
 ```text
 rtsp://localhost/webcam.264
@@ -48,7 +48,7 @@ For more options, start the application without any arguments.
 
 ## Pairing procedure
 
-Assuming you have your client running and it knows about at least one IP camera with an H.264 over RTSP or an MJPEG stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add the IP camera under your Angelcam account. In case the network scanning is enabled, you can add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
+Assuming you have your client running and it knows about at least one IP camera with an H.264 or H.265 stream over RTSP, or an MJPEG stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add the IP camera under your Angelcam account. In case the network scanning is enabled, you can add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
 
 You can pair the device in three ways. They are listed from the most recommended one:
 

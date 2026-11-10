@@ -104,7 +104,7 @@ sudo systemctl start arrow-box-api.service
 
 ### Connecting to Angelcam
 
-Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 over RTSP or MJPEG. Connect the camera to the same local network as your AngelBox and pair the AngelBox with your Angelcam account in one of these ways:
+Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 or H.265 over RTSP, or MJPEG. Connect the camera to the same local network as your AngelBox and pair the AngelBox with your Angelcam account in one of these ways:
 
 1. **Enter the UUID (recommended):** go to [my.angelcam.com/connect/diy-angelbox](https://my.angelcam.com/connect/diy-angelbox/) and **enter the UUID of your AngelBox** (see step 7 of [Post installation setup](#post-installation-setup); if you installed from the APT repository, run the same command on your device).
 2. **Open the direct pairing link:** put the UUID into `https://my.angelcam.com/connect/angelcam-ready-direct/{UUID}/` and open it in your web browser. The UUID is filled in for you.
