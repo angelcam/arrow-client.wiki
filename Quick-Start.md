@@ -50,7 +50,41 @@ For more options, start the application without any arguments.
 
 Assuming you have your client running and it knows about at least one IP camera with an H.264 over RTSP or an MJPEG stream, you can proceed to the pairing procedure. This procedure is designed to verify you as an owner of the Arrow Client and it lets you add the IP camera under your Angelcam account. In case the network scanning is enabled, you can add all IP cameras visible to the client under your Angelcam account. For security reasons, it is possible to initiate the pairing procedure only within the first 20 minutes after the application is started, so it is a good idea to restart the client first.
 
-When you are ready, go to [this](https://my.angelcam.com/connect/diy-angelbox/) web page and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
+You can pair the device in three ways. They are listed from the most recommended one:
+
+1. [Enter the UUID of the client](#option-1-enter-the-uuid) (recommended).
+2. [Open the direct pairing link](#option-2-open-the-direct-pairing-link) with the UUID already filled in.
+3. [Enter the MAC address and verify it with a QR code](#option-3-mac-address-and-qr-code-least-recommended) (least recommended).
+
+### Finding the UUID
+
+The UUID is a unique identifier the client generates on its first start and stores in its configuration file. By default, the configuration file is located in `/etc/arrow/config.json` (or wherever the `--config-file` option points). To print the UUID, run:
+
+```bash
+sudo grep -oE '"uuid" *: *"[0-9a-f-]+"' /etc/arrow/config.json
+```
+
+The client must have been started at least once for the file to exist.
+
+### Option 1: Enter the UUID
+
+Go to [my.angelcam.com/connect/diy-angelbox](https://my.angelcam.com/connect/diy-angelbox/) and enter the UUID of the client. In case the IP camera is password protected, you will see a form allowing you to enter the credentials. Then select the streams you want to add under your Angelcam account. No QR code step is needed, because knowing the UUID already proves that you have access to the device.
+
+### Option 2: Open the direct pairing link
+
+Put the UUID into the following URL and open it in your web browser:
+
+```
+https://my.angelcam.com/connect/angelcam-ready-direct/{UUID}/
+```
+
+The rest of the procedure is the same as in option 1. If you are integrating the client into your own device, consider adding this link to the web admin of the device, see [Integration best practices](https://github.com/angelcam/arrow-client/wiki/Integration-best-practices#11-use-the-so-called-direct-pairing-method).
+
+### Option 3: MAC address and QR code (least recommended)
+
+_**Note:** This is the least recommended way of pairing. Use it only when you cannot get the UUID of the client. Because a MAC address is printed on the device and can be guessed, this method has to verify that you are the owner by showing a QR code to the camera. **You need a working camera that is able to see and read the QR code on your screen.** Without it, the pairing cannot be completed._
+
+Go to [my.angelcam.com/connect/diy-angelbox-mac](https://my.angelcam.com/connect/diy-angelbox-mac/) and enter MAC address of the device running the Arrow Client (the client uses MAC address of the first configured ethernet/wlan interface):
 
 ___
 ![Entering MAC address](https://raw.githubusercontent.com/wiki/angelcam/arrow-client/arrow-pairing-mac.png)
@@ -75,9 +109,3 @@ ___
 ___
 
 Point the camera to the QR code and wait until it shows "success". The video might be delayed a little bit. If everything goes right, you will be able to add the camera under your Angelcam account.
-
-If you want to avoid the QR code pairing procedure, you can pair your device directly using its UUID. The UUID can be found in the configuration file. By default, the configuration file is located in `/etc/arrow/config.json`. Put the UUID into the following URL and open it in your web browser:
-
-```
-https://my.angelcam.com/connect/angelcam-ready-direct/{UUID}/
-```

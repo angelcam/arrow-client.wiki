@@ -34,7 +34,13 @@ Raspberry Pi Imager is a multi-platform tool for cloning Raspberry Pi SD card im
 6. Connect to the device using SSH (address: 192.168.123.123 or the address assigned by DHCP).
    1. In Windows, you can use [PuTTY](http://www.putty.org/).
    2. In OS X or Linux, open terminal and enter `ssh pi@IP_ADDRESS`.
-7. Get MAC address of your device and write it down somewhere:
+7. Get the UUID of your AngelBox and write it down somewhere. You will need it to connect the AngelBox to Angelcam:
+   
+   ```bash
+   sudo grep -oE '"uuid" *: *"[0-9a-f-]+"' /etc/arrow/config.json
+   ```
+   
+   Optionally, also write down the MAC address of your device. It is needed only for the least recommended way of pairing (see [Connecting to Angelcam](#connecting-to-angelcam)):
    
    ```bash
    cat /sys/class/net/eth0/address
@@ -98,4 +104,12 @@ sudo systemctl start arrow-box-api.service
 
 ### Connecting to Angelcam
 
-Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 over RTSP or MJPEG. Connect the camera to the same local network as your AngelBox, go to [my.angelcam.com/connect/diy-angelbox](https://my.angelcam.com/connect/diy-angelbox/) and **enter the MAC address of your AngelBox**.
+Congratulations! Your AngelBox is ready to roll! Now, the only thing you will need to connect to Angelcam is an IP camera with support of H.264 over RTSP or MJPEG. Connect the camera to the same local network as your AngelBox and pair the AngelBox with your Angelcam account in one of these ways:
+
+1. **Enter the UUID (recommended):** go to [my.angelcam.com/connect/diy-angelbox](https://my.angelcam.com/connect/diy-angelbox/) and **enter the UUID of your AngelBox** (see step 7 of [Post installation setup](#post-installation-setup); if you installed from the APT repository, run the same command on your device).
+2. **Open the direct pairing link:** put the UUID into `https://my.angelcam.com/connect/angelcam-ready-direct/{UUID}/` and open it in your web browser. The UUID is filled in for you.
+3. **Enter the MAC address (least recommended):** go to [my.angelcam.com/connect/diy-angelbox-mac](https://my.angelcam.com/connect/diy-angelbox-mac/) and enter the MAC address of your AngelBox.
+
+_**Note:** Pairing by the MAC address is the least recommended way. Because a MAC address can be guessed, Angelcam has to verify that you are the owner by showing a QR code to the camera, so **you need a working camera that is able to see and read the QR code on your screen**. Without it, the pairing cannot be completed. Pairing by the UUID does not need this step._
+
+The whole procedure is described in detail in the [Quick Start](https://github.com/angelcam/arrow-client/wiki/Quick-Start#pairing-procedure) guide.
